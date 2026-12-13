@@ -98,6 +98,7 @@
   "NOT_AUTHENTICATED": "你尚未登录，请登录后重试。",
   "NOT_IN_ANY_FAMILY": "你还没有加入任何家庭。",
   "NOT_IN_FAMILY": "你需要在同一个家庭中才能这样做。",
+  "NO_GARMENT_DETECTED": "照片中未识别到衣物。请让衣物占满画面后重试。",
   "NO_ORIGINAL_IMAGE": "此单品没有可恢复的原始照片。",
   "NTFY_SERVER_URL_SCHEME": "服务器网址必须以 http:// 或 https:// 开头。",
   "NTFY_SERVER_URL_TOO_LONG": "服务器网址不能超过 {max_length} 个字符。",

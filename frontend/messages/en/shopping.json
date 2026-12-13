@@ -1,0 +1,37 @@
+{
+  "addFailed": "Couldn't add it to your wardrobe",
+  "added": "Added to your wardrobe",
+  "addedToast": "Added to your wardrobe. The AI will tag it in a moment.",
+  "boughtIt": "I bought it: add to wardrobe",
+  "checkAnother": "Check another",
+  "checking": "Comparing with your wardrobe…",
+  "choosePhoto": "Choose from gallery",
+  "colorAndType": "{color} {type}",
+  "detected": "Detected: {description}",
+  "emptyWardrobe": "Your wardrobe is empty, so there is nothing to compare with yet.",
+  "failed": "The check didn't work. Please try again.",
+  "goToWardrobe": "Add your clothes",
+  "hint": "The photo is only used for this check and is not saved.",
+  "level": {
+    "different": "Different",
+    "same": "Same piece",
+    "similar": "Similar"
+  },
+  "matchesTitle": "What you already own",
+  "neverWorn": "Never worn",
+  "noMatches": "Nothing in your wardrobe looks like this.",
+  "pairsTitle": "Goes well with",
+  "percent": "{value}%",
+  "photoAlt": "Photo of the garment in the shop",
+  "similarityLabel": "Similarity",
+  "subtitle": "Take a photo of a garment in a shop to see if you already own something like it.",
+  "tagsOnly": "Compared by tags only: the AI couldn't look at the photos this time, so treat this as a rough guide.",
+  "takePhoto": "Take a photo",
+  "title": "Shopping check",
+  "verdict": {
+    "buy": "Go for it",
+    "consider": "Think it over",
+    "skip": "You already have this"
+  },
+  "wornTimes": "{count, plural, one {Worn once} other {Worn {count} times}}"
+}

@@ -6,7 +6,12 @@ import { Sidebar } from '@/components/sidebar'
 import { MobileSidebar } from '@/components/mobile-sidebar'
 import { MobileNav } from '@/components/mobile-nav'
 
-const AI_HREFS = ['/dashboard/suggest', '/dashboard/pairings', '/dashboard/learning']
+const AI_HREFS = [
+  '/dashboard/suggest',
+  '/dashboard/pairings',
+  '/dashboard/learning',
+  '/dashboard/shopping',
+]
 
 const NAVS = {
   'desktop sidebar': () => <Sidebar />,

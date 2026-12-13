@@ -15,6 +15,7 @@ import {
   Users,
   Bell,
   HeartHandshake,
+  ShoppingBag,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { isAiRoute } from '@/lib/ai-routes';
@@ -32,6 +33,7 @@ export function Sidebar() {
     { name: t('suggestOutfit'), href: '/dashboard/suggest', icon: Sparkles },
     { name: t('outfits'), href: '/dashboard/outfits', icon: LayoutGrid },
     { name: t('pairings'), href: '/dashboard/pairings', icon: Layers },
+    { name: t('shoppingCheck'), href: '/dashboard/shopping', icon: ShoppingBag },
     { name: t('history'), href: '/dashboard/history', icon: History },
     { name: t('familyFeed'), href: '/dashboard/family/feed', icon: HeartHandshake },
     { name: t('analytics'), href: '/dashboard/analytics', icon: BarChart3 },

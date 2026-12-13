@@ -1,0 +1,37 @@
+{
+  "addFailed": "Impossible de l'ajouter à ta garde-robe",
+  "added": "Ajouté à ta garde-robe",
+  "addedToast": "Ajouté à ta garde-robe. L'IA va l'analyser dans un instant.",
+  "boughtIt": "Je l'ai acheté : ajouter à la garde-robe",
+  "checkAnother": "Vérifier un autre",
+  "checking": "Comparaison avec ta garde-robe…",
+  "choosePhoto": "Choisir dans la galerie",
+  "colorAndType": "{type} {color}",
+  "detected": "Détecté : {description}",
+  "emptyWardrobe": "Ta garde-robe est vide, il n'y a encore rien à comparer.",
+  "failed": "La vérification a échoué. Réessaie.",
+  "goToWardrobe": "Ajouter tes vêtements",
+  "hint": "La photo sert uniquement à cette vérification et n'est pas enregistrée.",
+  "level": {
+    "different": "Différent",
+    "same": "Même pièce",
+    "similar": "Similaire"
+  },
+  "matchesTitle": "Ce que tu as déjà",
+  "neverWorn": "Jamais porté",
+  "noMatches": "Rien dans ta garde-robe ne ressemble à ça.",
+  "pairsTitle": "Va bien avec",
+  "percent": "{value} %",
+  "photoAlt": "Photo du vêtement en boutique",
+  "similarityLabel": "Similarité",
+  "subtitle": "Prends en photo un vêtement en boutique pour voir si tu as déjà quelque chose de semblable.",
+  "tagsOnly": "Comparé uniquement par les tags : l'IA n'a pas pu regarder les photos cette fois, prends-le comme une indication.",
+  "takePhoto": "Prendre une photo",
+  "title": "Vérif shopping",
+  "verdict": {
+    "buy": "Fonce",
+    "consider": "Réfléchis-y",
+    "skip": "Tu l'as déjà"
+  },
+  "wornTimes": "{count, plural, one {Porté une fois} other {Porté {count} fois}}"
+}

@@ -1,0 +1,37 @@
+{
+  "addFailed": "无法添加到衣橱",
+  "added": "已添加到衣橱",
+  "addedToast": "已添加到衣橱，AI 稍后会为它打标签。",
+  "boughtIt": "我买了：添加到衣橱",
+  "checkAnother": "再查一件",
+  "checking": "正在与衣橱比对…",
+  "choosePhoto": "从相册选择",
+  "colorAndType": "{color}{type}",
+  "detected": "识别结果：{description}",
+  "emptyWardrobe": "衣橱是空的，暂时没有可比较的衣物。",
+  "failed": "检查失败，请重试。",
+  "goToWardrobe": "添加衣物",
+  "hint": "照片仅用于本次检查，不会保存。",
+  "level": {
+    "different": "不同",
+    "same": "同一件",
+    "similar": "相似"
+  },
+  "matchesTitle": "你已拥有的",
+  "neverWorn": "从未穿过",
+  "noMatches": "衣橱里没有类似的衣物。",
+  "pairsTitle": "适合搭配",
+  "percent": "{value}%",
+  "photoAlt": "店里衣物的照片",
+  "similarityLabel": "相似度",
+  "subtitle": "在店里拍下衣物，看看你是否已经有类似的。",
+  "tagsOnly": "仅按标签比较：这次 AI 没能查看照片，结果仅供参考。",
+  "takePhoto": "拍照",
+  "title": "购物检查",
+  "verdict": {
+    "buy": "可以买",
+    "consider": "再想想",
+    "skip": "你已经有了"
+  },
+  "wornTimes": "{count, plural, other {穿过{count}次}}"
+}

@@ -98,6 +98,7 @@
   "NOT_AUTHENTICATED": "You are not signed in. Please sign in and try again.",
   "NOT_IN_ANY_FAMILY": "You are not in a family yet.",
   "NOT_IN_FAMILY": "You need to be in the same family to do this.",
+  "NO_GARMENT_DETECTED": "No garment could be recognised in the photo. Try again with the garment filling the frame.",
   "NO_ORIGINAL_IMAGE": "There's no original photo to restore for this item.",
   "NTFY_SERVER_URL_SCHEME": "The server URL must start with http:// or https://.",
   "NTFY_SERVER_URL_TOO_LONG": "The server URL must be {max_length} characters or fewer.",

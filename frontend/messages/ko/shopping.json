@@ -1,0 +1,37 @@
+{
+  "addFailed": "옷장에 추가하지 못했어요",
+  "added": "옷장에 추가됨",
+  "addedToast": "옷장에 추가했어요. 곧 AI가 태그를 붙여요.",
+  "boughtIt": "샀어요: 옷장에 추가",
+  "checkAnother": "다른 옷 확인",
+  "checking": "옷장과 비교하는 중…",
+  "choosePhoto": "갤러리에서 선택",
+  "colorAndType": "{color} {type}",
+  "detected": "감지됨: {description}",
+  "emptyWardrobe": "옷장이 비어 있어서 아직 비교할 옷이 없어요.",
+  "failed": "확인하지 못했어요. 다시 시도해 주세요.",
+  "goToWardrobe": "옷 추가하기",
+  "hint": "사진은 이번 확인에만 쓰이고 저장되지 않아요.",
+  "level": {
+    "different": "다름",
+    "same": "같은 옷",
+    "similar": "비슷함"
+  },
+  "matchesTitle": "이미 가지고 있는 옷",
+  "neverWorn": "입은 적 없음",
+  "noMatches": "옷장에 이와 비슷한 옷이 없어요.",
+  "pairsTitle": "잘 어울리는 옷",
+  "percent": "{value}%",
+  "photoAlt": "매장에 있는 옷 사진",
+  "similarityLabel": "유사도",
+  "subtitle": "매장에서 옷 사진을 찍어 비슷한 옷을 이미 가지고 있는지 확인하세요.",
+  "tagsOnly": "태그로만 비교했어요. 이번에는 AI가 사진을 보지 못했으니 참고용으로 봐 주세요.",
+  "takePhoto": "사진 찍기",
+  "title": "쇼핑 체크",
+  "verdict": {
+    "buy": "사도 좋아요",
+    "consider": "한 번 더 생각해 보세요",
+    "skip": "이미 있어요"
+  },
+  "wornTimes": "{count, plural, one {{count}번 입음} other {{count}번 입음}}"
+}

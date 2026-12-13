@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Shirt, Sparkles, LayoutGrid, Settings } from 'lucide-react';
+import { Home, Shirt, Sparkles, LayoutGrid, Settings, ShoppingBag } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { isAiRoute } from '@/lib/ai-routes';
 import { useAiUiEnabled } from '@/lib/hooks/use-features';
@@ -17,6 +17,7 @@ export function MobileNav() {
     { name: t('dashboard'), href: '/dashboard', icon: Home },
     { name: t('wardrobe'), href: '/dashboard/wardrobe', icon: Shirt },
     { name: t('suggest'), href: '/dashboard/suggest', icon: Sparkles },
+    { name: t('shopping'), href: '/dashboard/shopping', icon: ShoppingBag },
     { name: t('outfits'), href: '/dashboard/outfits', icon: LayoutGrid },
     { name: t('settings'), href: '/dashboard/settings', icon: Settings },
   ].filter((item) => aiUiEnabled || !isAiRoute(item.href));
@@ -33,7 +34,7 @@ export function MobileNav() {
               key={item.name}
               href={item.href}
               className={cn(
-                'flex flex-col items-center gap-1 px-3 py-2 text-xs',
+                'flex flex-col items-center gap-1 px-2 py-2 text-xs',
                 isActive
                   ? 'text-primary'
                   : 'text-muted-foreground hover:text-foreground'

@@ -98,6 +98,7 @@
   "NOT_AUTHENTICATED": "Vous n'êtes pas connecté. Connectez-vous et réessayez.",
   "NOT_IN_ANY_FAMILY": "Tu ne fais pas encore partie d'une famille.",
   "NOT_IN_FAMILY": "Vous devez faire partie de la même famille pour faire cela.",
+  "NO_GARMENT_DETECTED": "Aucun vêtement n'a été reconnu sur la photo. Réessaie en cadrant le vêtement en entier.",
   "NO_ORIGINAL_IMAGE": "Il n'y a pas de photo d'origine à restaurer pour cet article.",
   "NTFY_SERVER_URL_SCHEME": "L'URL du serveur doit commencer par http:// ou https://.",
   "NTFY_SERVER_URL_TOO_LONG": "L'URL du serveur ne doit pas dépasser {max_length} caractères.",

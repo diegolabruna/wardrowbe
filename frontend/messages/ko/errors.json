@@ -98,6 +98,7 @@
   "NOT_AUTHENTICATED": "로그인하지 않았어요. 로그인한 뒤 다시 시도해 주세요.",
   "NOT_IN_ANY_FAMILY": "아직 가족에 속해 있지 않아요.",
   "NOT_IN_FAMILY": "이 작업은 같은 가족에 속해 있어야 할 수 있어요.",
+  "NO_GARMENT_DETECTED": "사진에서 옷을 인식하지 못했어요. 옷이 화면을 가득 채우도록 다시 찍어 주세요.",
   "NO_ORIGINAL_IMAGE": "이 아이템에는 복원할 원본 사진이 없어요.",
   "NTFY_SERVER_URL_SCHEME": "서버 URL은 http:// 또는 https://로 시작해야 해요.",
   "NTFY_SERVER_URL_TOO_LONG": "서버 URL은 {max_length}자 이하여야 해요.",

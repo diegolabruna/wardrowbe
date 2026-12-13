@@ -1,0 +1,37 @@
+{
+  "addFailed": "Impossibile aggiungerlo al guardaroba",
+  "added": "Aggiunto al guardaroba",
+  "addedToast": "Aggiunto al guardaroba. L'IA lo analizzerà tra un attimo.",
+  "boughtIt": "L'ho comprato: aggiungi al guardaroba",
+  "checkAnother": "Controlla un altro",
+  "checking": "Confronto con il tuo guardaroba…",
+  "choosePhoto": "Scegli dalla galleria",
+  "colorAndType": "{type} {color}",
+  "detected": "Rilevato: {description}",
+  "emptyWardrobe": "Il tuo guardaroba è vuoto, non c'è ancora niente da confrontare.",
+  "failed": "Il controllo non è riuscito. Riprova.",
+  "goToWardrobe": "Aggiungi i tuoi vestiti",
+  "hint": "La foto serve solo per questo controllo e non viene salvata.",
+  "level": {
+    "different": "Diverso",
+    "same": "Stesso capo",
+    "similar": "Simile"
+  },
+  "matchesTitle": "Cosa hai già",
+  "neverWorn": "Mai indossato",
+  "noMatches": "Niente nel tuo guardaroba assomiglia a questo.",
+  "pairsTitle": "Sta bene con",
+  "percent": "{value}%",
+  "photoAlt": "Foto del capo in negozio",
+  "similarityLabel": "Somiglianza",
+  "subtitle": "Fotografa un capo in negozio per vedere se hai già qualcosa di simile.",
+  "tagsOnly": "Confronto solo per tag: l'IA non è riuscita a guardare le foto questa volta, consideralo un'indicazione.",
+  "takePhoto": "Scatta una foto",
+  "title": "Controllo acquisti",
+  "verdict": {
+    "buy": "Prendilo",
+    "consider": "Pensaci",
+    "skip": "Ce l'hai già"
+  },
+  "wornTimes": "{count, plural, one {Indossato una volta} other {Indossato {count} volte}}"
+}

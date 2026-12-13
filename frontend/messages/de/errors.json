@@ -98,6 +98,7 @@
   "NOT_AUTHENTICATED": "Du bist nicht angemeldet. Melde dich an und versuche es erneut.",
   "NOT_IN_ANY_FAMILY": "Du bist noch in keiner Familie.",
   "NOT_IN_FAMILY": "Dafür müsst ihr in derselben Familie sein.",
+  "NO_GARMENT_DETECTED": "Auf dem Foto wurde kein Kleidungsstück erkannt. Versuche es erneut, mit dem Kleidungsstück formatfüllend.",
   "NO_ORIGINAL_IMAGE": "Für dieses Stück gibt es kein Originalfoto zum Wiederherstellen.",
   "NTFY_SERVER_URL_SCHEME": "Die Server-URL muss mit http:// oder https:// beginnen.",
   "NTFY_SERVER_URL_TOO_LONG": "Die Server-URL darf höchstens {max_length} Zeichen lang sein.",

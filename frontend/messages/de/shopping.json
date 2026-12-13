@@ -1,0 +1,37 @@
+{
+  "addFailed": "Konnte nicht zur Garderobe hinzugefügt werden",
+  "added": "Zur Garderobe hinzugefügt",
+  "addedToast": "Zur Garderobe hinzugefügt. Die KI verschlagwortet es gleich.",
+  "boughtIt": "Gekauft: zur Garderobe hinzufügen",
+  "checkAnother": "Weiteres prüfen",
+  "checking": "Abgleich mit deiner Garderobe…",
+  "choosePhoto": "Aus Galerie wählen",
+  "colorAndType": "{color} {type}",
+  "detected": "Erkannt: {description}",
+  "emptyWardrobe": "Deine Garderobe ist leer, es gibt noch nichts zum Vergleichen.",
+  "failed": "Die Prüfung hat nicht geklappt. Bitte versuche es erneut.",
+  "goToWardrobe": "Kleidung hinzufügen",
+  "hint": "Das Foto wird nur für diese Prüfung verwendet und nicht gespeichert.",
+  "level": {
+    "different": "Anders",
+    "same": "Gleiches Teil",
+    "similar": "Ähnlich"
+  },
+  "matchesTitle": "Was du schon hast",
+  "neverWorn": "Nie getragen",
+  "noMatches": "Nichts in deiner Garderobe sieht so aus.",
+  "pairsTitle": "Passt gut zu",
+  "percent": "{value} %",
+  "photoAlt": "Foto des Kleidungsstücks im Geschäft",
+  "similarityLabel": "Ähnlichkeit",
+  "subtitle": "Fotografiere ein Kleidungsstück im Geschäft und sieh, ob du schon etwas Ähnliches hast.",
+  "tagsOnly": "Nur anhand der Tags verglichen: Die KI konnte die Fotos diesmal nicht ansehen, also nur als grobe Orientierung.",
+  "takePhoto": "Foto aufnehmen",
+  "title": "Einkaufs-Check",
+  "verdict": {
+    "buy": "Greif zu",
+    "consider": "Überleg es dir",
+    "skip": "Hast du schon"
+  },
+  "wornTimes": "{count, plural, one {Einmal getragen} other {{count} Mal getragen}}"
+}

@@ -98,6 +98,7 @@
   "NOT_AUTHENTICATED": "サインインしていません。サインインしてからもう一度お試しください。",
   "NOT_IN_ANY_FAMILY": "まだファミリーに参加していません。",
   "NOT_IN_FAMILY": "この操作を行うには、同じファミリーに参加している必要があります。",
+  "NO_GARMENT_DETECTED": "写真から服を認識できませんでした。服が画面いっぱいに写るようにして、もう一度お試しください。",
   "NO_ORIGINAL_IMAGE": "このアイテムには復元できる元の写真がありません。",
   "NTFY_SERVER_URL_SCHEME": "サーバー URL は http:// または https:// で始めてください。",
   "NTFY_SERVER_URL_TOO_LONG": "サーバー URL は {max_length} 文字以内にしてください。",

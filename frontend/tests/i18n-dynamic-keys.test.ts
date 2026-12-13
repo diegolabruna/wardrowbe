@@ -47,6 +47,8 @@ const BODY_FIELDS = ['height', 'weight', 'chest', 'waist', 'hips', 'inseam'] as 
 const SIZE_FIELDS = ['shirt_size', 'pants_size', 'dress_size', 'shoe_size'] as const;
 const STYLE_VALUES = ['bold', 'casual', 'formal', 'minimalist', 'sporty'] as const;
 const WEATHER_CONDITIONS = ['clear', 'cloudy', 'rain', 'snow'] as const;
+const SHOPPING_VERDICTS = ['skip', 'consider', 'buy'] as const;
+const SHOPPING_LEVELS = ['same', 'similar', 'different'] as const;
 
 const DYNAMIC_KEYS: Array<[string, readonly string[]]> = [
   ['constants.types', CLOTHING_TYPES.map((t) => t.value)],
@@ -61,6 +63,8 @@ const DYNAMIC_KEYS: Array<[string, readonly string[]]> = [
   ['wardrobe.sort', WARDROBE_SORTS],
   ['settings.body.fields', BODY_FIELDS],
   ['settings.body.sizePlaceholders', SIZE_FIELDS],
+  ['shopping.verdict', SHOPPING_VERDICTS],
+  ['shopping.level', SHOPPING_LEVELS],
 ];
 
 describe('runtime-built translation keys', () => {
