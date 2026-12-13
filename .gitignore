@@ -65,3 +65,7 @@ testing/
 .playwright-mcp
 *.review.yml
 *-test.yml
+
+# k3s overlay secrets (deploy/k3s/generate-secrets.sh)
+deploy/k3s/secrets.env
+deploy/k3s/cloudflared.env

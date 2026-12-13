@@ -1,0 +1,63 @@
+# Wardrowbe on a home k3s cluster, published through a Cloudflare Tunnel and signed in
+# with Cloudflare Access (OIDC). See README.md in this folder.
+#
+#   kubectl kustomize deploy/k3s      # render and review
+#   kubectl apply -k deploy/k3s       # deploy
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: wardrobe
+
+resources:
+  - ../../k8s
+  - cloudflared.yaml
+  - network-policy.yaml
+
+# Images built by this fork's "Release" workflow (Docker Publish). Replace YOUR_GITHUB_USER
+# with your GitHub user in lowercase. To pin a build, use backend-sha-<commit> / frontend-sha-<commit>.
+images:
+  - name: wardrobe/backend
+    newName: ghcr.io/YOUR_GITHUB_USER/wardrowbe
+    newTag: backend-latest
+  - name: wardrobe/frontend
+    newName: ghcr.io/YOUR_GITHUB_USER/wardrowbe
+    newTag: frontend-latest
+
+configMapGenerator:
+  # Overrides the base ConfigMap key by key; everything not in config.env keeps the base value.
+  - name: wardrobe-config
+    behavior: merge
+    envs:
+      - config.env
+
+secretGenerator:
+  # secrets.env is git-ignored. Create it with ./generate-secrets.sh, then fill in the rest.
+  - name: wardrobe-secrets
+    envs:
+      - secrets.env
+  - name: cloudflared-token
+    envs:
+      - cloudflared.env
+
+patches:
+  # The base publishes through Traefik + cert-manager; here Cloudflare Tunnel does that job.
+  - path: patches/remove-traefik.yaml
+  # Phones send 3-8 MB photos and a wardrobe has hundreds of items: 1Gi fills up fast.
+  - path: patches/uploads-size.yaml
+  # *-latest tags move on every push to main, so always pull.
+  - target:
+      kind: Deployment
+      name: (backend|worker|image-worker|frontend)
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/imagePullPolicy
+        value: Always
+  # Uncomment if your GHCR package is private (see README, "Imagen privada").
+  # - target:
+  #     kind: Deployment
+  #     name: (backend|worker|image-worker|frontend)
+  #   patch: |-
+  #     - op: add
+  #       path: /spec/template/spec/imagePullSecrets
+  #       value:
+  #         - name: ghcr

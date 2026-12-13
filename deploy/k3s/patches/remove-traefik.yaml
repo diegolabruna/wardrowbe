@@ -1,0 +1,37 @@
+# Cloudflare Tunnel publishes the app, so the base's Traefik ingress, its cert-manager TLS and
+# its middlewares are not needed. The allow-ingress policy (Traefik in kube-system) goes too;
+# network-policy.yaml lets only cloudflared reach the frontend instead.
+$patch: delete
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: wardrobe-ingress
+  namespace: wardrobe
+---
+$patch: delete
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: wardrobe-ingress-http
+  namespace: wardrobe
+---
+$patch: delete
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: redirect-https
+  namespace: wardrobe
+---
+$patch: delete
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: security-headers
+  namespace: wardrobe
+---
+$patch: delete
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-ingress
+  namespace: wardrobe
