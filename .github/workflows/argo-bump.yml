@@ -1,0 +1,50 @@
+# Fork only: after main publishes its images, point argo-config's manifests/wardrowbe at
+# that commit's tags so Argo CD deploys it. Needs the GH_TOKEN_RW secret: a fine-grained
+# token with Contents read/write on diegolabruna/argo-config. Without it the job only warns.
+name: Bump argo-config
+
+on:
+  # Only runs for this repository's own pushes and manual runs on main (checked below), so a
+  # fork's pull request can never reach the secret.
+  workflow_run: # zizmor: ignore[dangerous-triggers]
+    workflows: ["Release", "Docker Publish"]
+    types: [completed]
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: argo-bump
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    if: >-
+      github.repository == 'diegolabruna/wardrowbe'
+      && github.event.workflow_run.conclusion == 'success'
+      && github.event.workflow_run.head_repository.full_name == github.repository
+      && contains(fromJSON('["push", "workflow_dispatch"]'), github.event.workflow_run.event)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Point manifests/wardrowbe at the new images
+        env:
+          GH_TOKEN_RW: ${{ secrets.GH_TOKEN_RW }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -eu
+          if [ -z "$GH_TOKEN_RW" ]; then
+            echo "::warning::GH_TOKEN_RW is not set, argo-config was not bumped"
+            exit 0
+          fi
+          case "$SHA" in *[!0-9a-f]*|"") echo "unexpected sha"; exit 1;; esac
+          git clone --quiet --depth 1 "https://x-access-token:${GH_TOKEN_RW}@github.com/diegolabruna/argo-config.git" argo
+          cd argo
+          sed -i -E "s#(ghcr\.io/diegolabruna/wardrowbe:(backend|frontend)-sha-)[0-9a-f]{40}#\1${SHA}#g" manifests/wardrowbe/*.yaml
+          if git diff --quiet; then
+            echo "already at ${SHA}"
+            exit 0
+          fi
+          git -c user.name="GitHub Actions" -c user.email="actions@github.com" \
+            commit --quiet -am "Deploy wardrowbe ${SHA}"
+          git push --quiet origin HEAD:main
