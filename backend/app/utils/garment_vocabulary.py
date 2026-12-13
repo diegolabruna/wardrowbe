@@ -37,6 +37,8 @@ OCCASION_FORMALITY: dict[str, tuple[str, ...]] = {
 }
 COLORS: tuple[str, ...] = tuple(entry["value"] for entry in _DATA["colors"])
 COLOR_ALIASES: dict[str, str] = dict(_DATA["color_aliases"])
+# Swatch per canonical colour, used to tell how far apart two colour names are.
+COLOR_HEX: dict[str, str] = {entry["value"]: entry["hex"] for entry in _DATA["colors"]}
 
 
 # Zero-width space, word joiner and BOM are dropped so that a name made only of them reads as blank

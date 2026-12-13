@@ -1,3 +1,4 @@
+import base64
 import logging
 import uuid
 from collections.abc import Mapping
@@ -247,6 +248,41 @@ class ImageService:
             return True
         except Exception:
             return False
+
+    @staticmethod
+    def extension_for(filename: str | None, content_type: str | None) -> str:
+        """The upload's extension, or the one its MIME type implies when the name has none.
+
+        Phone cameras often send a bare "image" or "blob" filename from a capture input.
+        """
+        ext = Path(filename or "").suffix.lower()
+        if ext in ALLOWED_EXTENSIONS:
+            return ext
+        by_mime = {mime: suffix for suffix, mime in IMAGE_MIME_TYPES.items()}
+        return by_mime.get(content_type or "", ext)
+
+    def to_ai_base64(self, image_data: bytes, ext: str, max_px: int = 512) -> str:
+        """Downscale an upload to a base64 JPEG for the vision model without storing it.
+
+        Goes through _open_bounded, so the megapixel ceiling and HEIC support match stored uploads.
+        """
+        if ext not in ALLOWED_EXTENSIONS:
+            raise CodedValueError(f"Unsupported file type: {ext}", code="UNSUPPORTED_IMAGE_TYPE")
+        image = ImageOps.exif_transpose(self._open_bounded(image_data, ext))
+        image = _flatten_to_rgb(image)
+        image.thumbnail((max_px, max_px), Image.Resampling.LANCZOS)
+        output = BytesIO()
+        image.save(output, format="JPEG", quality=85)
+        return base64.b64encode(output.getvalue()).decode("ascii")
+
+    def stored_base64(self, relative_path: str, max_px: int = 400) -> str:
+        """A stored variant as a base64 JPEG no larger than max_px, for the vision model."""
+        with Image.open(self._source(relative_path)) as image:
+            image = _flatten_to_rgb(image)
+            image.thumbnail((max_px, max_px), Image.Resampling.LANCZOS)
+            output = BytesIO()
+            image.save(output, format="JPEG", quality=85)
+        return base64.b64encode(output.getvalue()).decode("ascii")
 
     def compute_phash(self, image_data: bytes, original_filename: str) -> str:
         """

@@ -105,6 +105,11 @@ VALID_STYLES = set(STYLES)
 VALID_SEASONS = set(SEASONS)
 
 
+def image_part(image_base64: str) -> dict:
+    """One JPEG as an OpenAI-compatible message content part."""
+    return {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{image_base64}"}}
+
+
 def compute_tag_completeness(tags: "ClothingTags") -> float:
     score = 0.0
     if tags.type and tags.type != "unknown":
@@ -685,6 +690,24 @@ class AIService:
         if content is None:
             raise error or AIUnusableResponseError("AI returned nothing usable")
         return parse_detection(content)
+
+    async def analyze_tags_base64(self, image_base64: str) -> ClothingTags:
+        """Tag a photo that is never stored, such as one taken in a shop. Tags only, no caption."""
+        messages = [
+            {"role": "system", "content": TAGGING_PROMPT},
+            {"role": "user", "content": [image_part(image_base64)]},
+        ]
+        content, error, _ = await self._call_with_fallback(messages, "shopping tags")
+        if content is None:
+            raise error or AIUnusableResponseError("AI returned nothing usable")
+        return self._parse_tags_from_response(content)
+
+    async def complete_vision(self, messages: list, task_name: str) -> str:
+        """Send a prepared multimodal conversation to the vision model and return its text."""
+        content, error, _ = await self._call_with_fallback(messages, task_name)
+        if content is None:
+            raise error or AIUnusableResponseError("AI returned nothing usable")
+        return content
 
     async def check_health(self) -> dict:
         """Check health of all configured AI endpoints."""
