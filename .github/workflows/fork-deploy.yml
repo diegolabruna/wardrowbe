@@ -1,36 +1,39 @@
-# Fork only: after main publishes its images, point argo-config's manifests/wardrowbe at
-# that commit's tags so Argo CD deploys it. Needs the GH_TOKEN_RW secret: a fine-grained
-# token with Contents read/write on diegolabruna/argo-config. Without it the job only warns.
-name: Bump argo-config
+# Fork only: on every push to main, build that commit's images and point argo-config's
+# manifests/wardrowbe at them, so Argo CD deploys it. Upstream's Release workflow is disabled in
+# this fork (release-please cannot open pull requests here, so it failed before publishing).
+# Needs the GH_TOKEN_RW secret: a fine-grained token with Contents read/write on
+# diegolabruna/argo-config. Without it the images still build and the bump only warns.
+name: Fork deploy
 
 on:
-  # Only runs for this repository's own pushes and manual runs on main (checked below), so a
-  # fork's pull request can never reach the secret.
-  workflow_run: # zizmor: ignore[dangerous-triggers]
-    workflows: ["Release", "Docker Publish"]
-    types: [completed]
+  push:
     branches: [main]
+  workflow_dispatch:
 
 permissions: {}
 
 concurrency:
-  group: argo-bump
+  group: fork-deploy
   cancel-in-progress: false
 
 jobs:
+  images:
+    if: github.repository == 'diegolabruna/wardrowbe'
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/docker-publish.yml
+
   bump:
-    if: >-
-      github.repository == 'diegolabruna/wardrowbe'
-      && github.event.workflow_run.conclusion == 'success'
-      && github.event.workflow_run.head_repository.full_name == github.repository
-      && contains(fromJSON('["push", "workflow_dispatch"]'), github.event.workflow_run.event)
+    needs: images
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions: {}
     steps:
       - name: Point manifests/wardrowbe at the new images
         env:
           GH_TOKEN_RW: ${{ secrets.GH_TOKEN_RW }}
-          SHA: ${{ github.event.workflow_run.head_sha }}
+          SHA: ${{ github.sha }}
         run: |
           set -eu
           if [ -z "$GH_TOKEN_RW" ]; then
