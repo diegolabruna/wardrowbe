@@ -334,6 +334,7 @@ Upgrading from a release before sign-in identities (the `user_identities` table)
 |----------|-------------|----------|
 | `BG_REMOVAL_PROVIDER` | Background removal backend: `rembg` or `http` (default: `rembg`) | No |
 | `BG_REMOVAL_MODEL` | rembg model name (default: `u2net`) | No |
+| `BG_REMOVAL_IDLE_SECONDS` | Seconds the rembg process (~950 MB with `u2net`) stays loaded after the last job before exiting to free its memory; `0` exits after every job (default: `60`) | No |
 | `BG_REMOVAL_URL` | URL for HTTP bg removal provider | If http |
 | `BG_REMOVAL_API_KEY` | API key for HTTP bg removal provider | No |
 | `NEXT_PUBLIC_ENABLE_IP_LOCATION_FALLBACK` | Enable IP-based approximate location when browser geolocation is denied/unavailable. Off by default (sends the user's IP to a third party). Set to `true` to enable | No |

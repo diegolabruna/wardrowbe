@@ -171,6 +171,10 @@ class Settings(BaseSettings):
     # Background removal
     bg_removal_provider: str = Field(default="rembg")  # "rembg" or "http"
     bg_removal_model: str = Field(default="u2net")  # rembg model name
+    # rembg runs in a child process that holds the model (~900 MB with u2net) and exits after
+    # this many seconds without a job, giving the memory back. A bulk batch keeps it alive, so
+    # the model loads once per batch; 0 exits after every job.
+    bg_removal_idle_seconds: float = Field(default=60.0, ge=0)
     bg_removal_url: str | None = Field(default=None)  # URL for http provider (e.g. withoutbg)
     bg_removal_api_key: str | None = Field(default=None)  # API key for http provider
 

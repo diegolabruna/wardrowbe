@@ -83,6 +83,10 @@ spec:
                   name: wardrobe-secrets
                   key: bg-removal-api-key
                   optional: true
+            # onnxruntime otherwise starts a thread per host core, and the 1-CPU limit below
+            # throttles them: with one thread a removal ran close to twice as fast.
+            - name: OMP_NUM_THREADS
+              value: "1"
           volumeMounts:
             - name: uploads
               mountPath: /data/uploads
@@ -91,9 +95,10 @@ spec:
               memory: "256Mi"
               cpu: "100m"
             limits:
-              # rembg holds a model plus its working buffers, and Pillow needs
-              # room for a full-resolution decode alongside it.
-              memory: "1Gi"
+              # rembg runs in a child process that holds the model plus its
+              # working buffers (~950Mi with u2net) next to the worker itself
+              # (~200Mi). The child exits once idle, giving that memory back.
+              memory: "1536Mi"
               cpu: "1000m"
       volumes:
         - name: uploads

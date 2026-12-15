@@ -115,7 +115,8 @@ def test_k8s_backend_deployments_share_secret_env():
 
     backend_only = {"OIDC_CLIENT_ID", "OIDC_CLIENT_SECRET", "FORWARD_AUTH_SECRET"}
     assert names["backend.yaml"] - backend_only == names["worker.yaml"]
-    assert names["image-worker.yaml"] - {"BG_REMOVAL_API_KEY"} == names["worker.yaml"]
+    image_worker_only = {"BG_REMOVAL_API_KEY", "OMP_NUM_THREADS"}
+    assert names["image-worker.yaml"] - image_worker_only == names["worker.yaml"]
 
 
 def test_every_k8s_configmap_key_is_read():

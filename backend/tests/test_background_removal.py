@@ -1,3 +1,6 @@
+import os
+import time
+from concurrent.futures.process import BrokenProcessPool
 from io import BytesIO
 from unittest.mock import MagicMock, patch
 
@@ -8,8 +11,10 @@ from app.services.background_removal import (
     BackgroundRemovalProvider,
     HttpProvider,
     RembgProvider,
+    close_provider,
     get_provider,
 )
+from app.workers import rembg_child
 
 
 def _make_rgba_image(w=100, h=100):
@@ -20,54 +25,138 @@ def _make_rgb_image(w=100, h=100):
     return Image.new("RGB", (w, h), (200, 150, 100))
 
 
-class TestRembgProvider:
-    def test_remove_calls_rembg(self):
-        provider = RembgProvider(model="u2net")
-        mock_result = _make_rgba_image()
+_FAKE_REMBG = """
+import os
+
+SESSIONS = 0
+
+
+def new_session(model):
+    global SESSIONS
+    SESSIONS += 1
+    return {"model": model}
+
+
+def remove(image, session):
+    if image.size == (13, 13):
+        os._exit(1)  # stands in for the kernel killing the child for memory
+    out = image.convert("RGBA")
+    out.info.update(pid=os.getpid(), sessions=SESSIONS, model=session["model"])
+    return out
+"""
+
+
+@pytest.fixture
+def fake_rembg(tmp_path, monkeypatch):
+    """A stand-in rembg the spawned child imports: spawn hands the child this sys.path."""
+    (tmp_path / "rembg.py").write_text(_FAKE_REMBG)
+    monkeypatch.syspath_prepend(str(tmp_path))
+
+
+def _wait_for(condition, timeout=10.0):
+    deadline = time.monotonic() + timeout
+    while not condition():
+        if time.monotonic() > deadline:
+            raise AssertionError("condition not met in time")
+        time.sleep(0.05)
+
+
+class TestRembgChild:
+    def test_load_session_then_remove(self):
         mock_new_session = MagicMock(return_value="fake-session")
-        mock_remove = MagicMock(return_value=mock_result)
-        with (
-            patch.dict(
-                "sys.modules",
-                {"rembg": MagicMock(new_session=mock_new_session, remove=mock_remove)},
-            ),
+        mock_remove = MagicMock(return_value=_make_rgba_image())
+        with patch.dict(
+            "sys.modules", {"rembg": MagicMock(new_session=mock_new_session, remove=mock_remove)}
         ):
-            result = provider.remove(_make_rgb_image())
-
-        mock_new_session.assert_called_once_with("u2net")
-        mock_remove.assert_called_once()
-        assert result.mode == "RGBA"
-
-    def test_session_is_cached(self):
-        provider = RembgProvider(model="u2net")
-        mock_result = _make_rgba_image()
-        mock_new_session = MagicMock(return_value="fake-session")
-        mock_remove = MagicMock(return_value=mock_result)
-        with (
-            patch.dict(
-                "sys.modules",
-                {"rembg": MagicMock(new_session=mock_new_session, remove=mock_remove)},
-            ),
-        ):
-            provider.remove(_make_rgb_image())
-            provider.remove(_make_rgb_image())
-
-        mock_new_session.assert_called_once()
-
-    def test_custom_model(self):
-        provider = RembgProvider(model="isnet-general-use")
-        mock_result = _make_rgba_image()
-        mock_new_session = MagicMock(return_value="fake-session")
-        mock_remove = MagicMock(return_value=mock_result)
-        with (
-            patch.dict(
-                "sys.modules",
-                {"rembg": MagicMock(new_session=mock_new_session, remove=mock_remove)},
-            ),
-        ):
-            provider.remove(_make_rgb_image())
+            rembg_child.load_session("isnet-general-use")
+            image = _make_rgb_image()
+            result = rembg_child.remove(image)
 
         mock_new_session.assert_called_once_with("isnet-general-use")
+        mock_remove.assert_called_once_with(image, session="fake-session")
+        assert result.mode == "RGBA"
+
+
+class TestRembgProvider:
+    def test_removes_in_a_child_process(self, fake_rembg):
+        provider = RembgProvider(model="u2net", idle_seconds=60)
+        try:
+            result = provider.remove(_make_rgb_image())
+        finally:
+            provider.close()
+
+        assert result.mode == "RGBA"
+        assert result.size == (100, 100)
+        assert result.info["model"] == "u2net"
+        assert result.info["pid"] != os.getpid()
+
+    def test_jobs_in_a_row_share_the_child_and_its_session(self, fake_rembg):
+        provider = RembgProvider(model="u2net", idle_seconds=60)
+        try:
+            first = provider.remove(_make_rgb_image())
+            second = provider.remove(_make_rgb_image())
+        finally:
+            provider.close()
+
+        assert first.info["pid"] == second.info["pid"]
+        assert second.info["sessions"] == 1
+
+    def test_idle_child_exits_and_the_next_job_starts_another(self, fake_rembg):
+        provider = RembgProvider(model="u2net", idle_seconds=0.1)
+        try:
+            first = provider.remove(_make_rgb_image())
+            _wait_for(lambda: provider._pool is None)
+            _wait_for(lambda: not _pid_alive(first.info["pid"]))
+            second = provider.remove(_make_rgb_image())
+        finally:
+            provider.close()
+
+        assert second.info["pid"] != first.info["pid"]
+
+    def test_a_job_keeps_the_child_past_an_idle_timer_it_cancelled(self, fake_rembg):
+        provider = RembgProvider(model="u2net", idle_seconds=1.0)
+        try:
+            first = provider.remove(_make_rgb_image())
+            time.sleep(0.5)
+            second = provider.remove(_make_rgb_image())
+            time.sleep(0.7)  # past the first job's timer, short of the second's
+            assert provider._pool is not None
+            third = provider.remove(_make_rgb_image())
+        finally:
+            provider.close()
+
+        assert first.info["pid"] == second.info["pid"] == third.info["pid"]
+
+    def test_a_dead_child_fails_its_job_and_the_next_job_starts_another(self, fake_rembg):
+        provider = RembgProvider(model="u2net", idle_seconds=60)
+        try:
+            with pytest.raises(BrokenProcessPool):
+                provider.remove(_make_rgb_image(13, 13))
+            result = provider.remove(_make_rgb_image())
+        finally:
+            provider.close()
+
+        assert result.mode == "RGBA"
+
+    def test_close_stops_the_child(self, fake_rembg):
+        provider = RembgProvider(model="u2net", idle_seconds=60)
+        pid = provider.remove(_make_rgb_image()).info["pid"]
+
+        provider.close()
+
+        assert provider._pool is None
+        _wait_for(lambda: not _pid_alive(pid))
+
+    def test_close_without_a_child_is_a_no_op(self):
+        RembgProvider().close()
+
+
+def _pid_alive(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    return True
 
 
 class TestHttpProvider:
@@ -132,10 +221,12 @@ class TestGetProvider:
         settings = MagicMock()
         settings.bg_removal_provider = "rembg"
         settings.bg_removal_model = "u2net"
+        settings.bg_removal_idle_seconds = 30.0
         with patch("app.services.background_removal.get_settings", return_value=settings):
             provider = get_provider()
         assert isinstance(provider, RembgProvider)
         assert provider.model == "u2net"
+        assert provider.idle_seconds == 30.0
 
     def test_http_provider(self):
         settings = MagicMock()
@@ -175,6 +266,19 @@ class TestGetProvider:
             p1 = get_provider()
             p2 = get_provider()
         assert p1 is p2
+
+    def test_close_provider_stops_the_rembg_child(self):
+        import app.services.background_removal as mod
+
+        mod._provider = MagicMock(spec=RembgProvider)
+        close_provider()
+        mod._provider.close.assert_called_once()
+
+    def test_close_provider_ignores_other_providers(self):
+        import app.services.background_removal as mod
+
+        mod._provider = HttpProvider(url="http://bg-service:5000")
+        close_provider()  # nothing to stop, nothing raised
 
     def test_is_abstract(self):
         with pytest.raises(TypeError):

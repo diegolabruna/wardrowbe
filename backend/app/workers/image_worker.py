@@ -1,7 +1,9 @@
+import asyncio
 import logging
 
 from app.config import get_settings
 from app.logging_config import configure_logging
+from app.services.background_removal import close_provider
 from app.workers.background_removal import remove_item_background_job
 from app.workers.db import close_db, init_db
 from app.workers.queues import IMAGE_QUEUE
@@ -19,6 +21,7 @@ async def startup(ctx: dict) -> None:
 
 async def shutdown(ctx: dict) -> None:
     logger.info("Image worker shutting down...")
+    await asyncio.to_thread(close_provider)
     await close_db(ctx)
 
 
