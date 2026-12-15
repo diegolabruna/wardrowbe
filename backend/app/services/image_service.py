@@ -44,6 +44,10 @@ ORIGINAL = VARIANTS[0]
 # sleeve or a shoe still includes it.
 SPLIT_CROP_PADDING = 0.02
 
+# A cut-out covering less of the photo than this is not the garment: u2net sometimes keeps only
+# a printed logo (under 2% of the photo) and drops the shirt around it.
+MIN_CUTOUT_SHARE = 0.03
+
 IMAGE_MIME_TYPES = {
     ".jpg": "image/jpeg",
     ".jpeg": "image/jpeg",
@@ -358,6 +362,14 @@ class ImageService:
         """
         image = Image.open(self._source(image_path)).convert("RGB")
         result = background_removal.get_provider().remove(image)
+
+        # A model that misses the garment returns an all but empty mask; saving that would swap
+        # the photo for a blank one, so the job fails instead and the photo stays as it was.
+        alpha_histogram = result.getchannel("A").histogram()
+        if sum(alpha_histogram[128:]) < MIN_CUTOUT_SHARE * result.size[0] * result.size[1]:
+            raise CodedValueError(
+                "Background removal found no garment in the photo", code="NO_GARMENT_DETECTED"
+            )
 
         background = Image.new("RGBA", result.size, (*bg_color, 255))
         background.paste(result, mask=result.split()[3])

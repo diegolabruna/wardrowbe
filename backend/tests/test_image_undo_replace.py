@@ -12,6 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.models.item import ClothingItem, ItemStatus
 from app.models.user import User
 from app.services.image_service import ImageService
+from app.utils.errors import CodedValueError
 from app.workers.background_removal import remove_item_background_job
 
 GREEN = (10, 200, 30)
@@ -28,6 +29,19 @@ def _jpeg_bytes(color=GREEN, size=(600, 600)) -> bytes:
 def _mock_provider():
     provider = MagicMock()
     provider.remove.side_effect = lambda img: Image.new("RGBA", img.size, (*BLUE, 255))
+    return provider
+
+
+def _logo_only_provider():
+    """Keeps only a 1% patch of the photo, like u2net keeping a shirt's logo and not the shirt."""
+
+    def remove(img: Image.Image) -> Image.Image:
+        cutout = Image.new("RGBA", img.size, (*BLUE, 0))
+        cutout.paste((*BLUE, 255), (0, 0, img.width // 10, img.height // 10))
+        return cutout
+
+    provider = MagicMock()
+    provider.remove.side_effect = remove
     return provider
 
 
@@ -60,7 +74,12 @@ async def _make_item(db_session: AsyncSession, user: User) -> ClothingItem:
 
 
 async def _remove_background(
-    client: AsyncClient, headers, db_session: AsyncSession, item_id
+    client: AsyncClient,
+    headers,
+    db_session: AsyncSession,
+    item_id,
+    provider=None,
+    expected_status: str = "success",
 ) -> str | None:
     redis = AsyncMock()
     redis.enqueue_job.side_effect = lambda *args, **kwargs: MagicMock(job_id=kwargs["_job_id"])
@@ -72,14 +91,17 @@ async def _remove_background(
 
     (_, *job_args), job_kwargs = redis.enqueue_job.await_args
     with (
-        patch("app.services.background_removal.get_provider", return_value=_mock_provider()),
+        patch(
+            "app.services.background_removal.get_provider",
+            return_value=provider or _mock_provider(),
+        ),
         patch("app.workers.background_removal.get_db_session", return_value=db_session),
         patch.object(db_session, "close", new_callable=AsyncMock),
     ):
         result = await remove_item_background_job(
             {"job_id": job_kwargs["_job_id"]}, *job_args, final_status=job_kwargs["final_status"]
         )
-    assert result["status"] == "success"
+    assert result["status"] == expected_status
     return await db_session.scalar(
         select(ClothingItem.original_image_path).where(ClothingItem.id == item_id)
     )
@@ -134,6 +156,50 @@ class TestRemoveBackgroundBackup:
         svc = ImageService()
         with pytest.raises(ValueError, match="Backup not found"):
             svc.restore_original(f"{item_with_image.user_id}/missing_orig.jpg")
+
+
+class TestRemoveBackgroundFindsNoGarment:
+    @pytest.mark.asyncio
+    async def test_a_cutout_that_misses_the_garment_is_refused(self, item_with_image: ClothingItem):
+        svc = ImageService()
+        folder = svc.get_image_path(item_with_image.image_path).parent
+        files_before = set(folder.iterdir())
+
+        with (
+            patch(
+                "app.services.background_removal.get_provider",
+                return_value=_logo_only_provider(),
+            ),
+            pytest.raises(CodedValueError) as caught,
+        ):
+            svc.remove_background(item_with_image.image_path)
+
+        assert caught.value.code == "NO_GARMENT_DETECTED"
+        assert set(folder.iterdir()) == files_before
+
+    @pytest.mark.asyncio
+    async def test_the_job_fails_and_the_item_keeps_its_photo(
+        self,
+        client: AsyncClient,
+        auth_headers,
+        db_session: AsyncSession,
+        item_with_image: ClothingItem,
+    ):
+        photo = item_with_image.image_path
+
+        backup_path = await _remove_background(
+            client,
+            auth_headers,
+            db_session,
+            item_with_image.id,
+            provider=_logo_only_provider(),
+            expected_status="error",
+        )
+
+        assert backup_path is None
+        await db_session.refresh(item_with_image)
+        assert item_with_image.image_path == photo
+        assert _close(_pixel(ImageService().get_image_path(photo)), GREEN)
 
 
 class TestRemoveBackgroundEndpointBackup:

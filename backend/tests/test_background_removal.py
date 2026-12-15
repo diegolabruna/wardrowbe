@@ -7,6 +7,11 @@ from unittest.mock import MagicMock, patch
 import pytest
 from PIL import Image
 
+# rembg_child imports scipy lazily, and a test that patches sys.modules unloads whatever is first
+# imported inside the patch; numpy's C extensions then refuse to load a second time. Importing
+# it here keeps it out of the patch's reach.
+from scipy import ndimage  # noqa: F401
+
 from app.services.background_removal import (
     BackgroundRemovalProvider,
     HttpProvider,
@@ -28,6 +33,8 @@ def _make_rgb_image(w=100, h=100):
 _FAKE_REMBG = """
 import os
 
+from PIL import Image
+
 SESSIONS = 0
 
 
@@ -37,12 +44,12 @@ def new_session(model):
     return {"model": model}
 
 
-def remove(image, session):
+def remove(image, session, only_mask=False):
     if image.size == (13, 13):
         os._exit(1)  # stands in for the kernel killing the child for memory
-    out = image.convert("RGBA")
-    out.info.update(pid=os.getpid(), sessions=SESSIONS, model=session["model"])
-    return out
+    mask = Image.new("L", image.size, 255)
+    mask.info.update(pid=os.getpid(), sessions=SESSIONS, model=session["model"])
+    return mask
 """
 
 
@@ -61,20 +68,119 @@ def _wait_for(condition, timeout=10.0):
         time.sleep(0.05)
 
 
+def _garment_mask(size=(400, 300), box=(100, 75, 300, 225), value=255) -> Image.Image:
+    mask = Image.new("L", size, 0)
+    mask.paste(value, box)
+    return mask
+
+
 class TestRembgChild:
     def test_load_session_then_remove(self):
         mock_new_session = MagicMock(return_value="fake-session")
-        mock_remove = MagicMock(return_value=_make_rgba_image())
+        mock_remove = MagicMock(return_value=Image.new("L", (100, 100), 255))
         with patch.dict(
             "sys.modules", {"rembg": MagicMock(new_session=mock_new_session, remove=mock_remove)}
         ):
             rembg_child.load_session("isnet-general-use")
-            image = _make_rgb_image()
-            result = rembg_child.remove(image)
+            result = rembg_child.remove(_make_rgb_image())
 
         mock_new_session.assert_called_once_with("isnet-general-use")
-        mock_remove.assert_called_once_with(image, session="fake-session")
+        assert mock_remove.call_args.kwargs == {"session": "fake-session", "only_mask": True}
         assert result.mode == "RGBA"
+
+    def test_the_model_sees_an_equalized_copy_and_the_colors_stay(self):
+        # A washed-out photo: everything within a few tones of light grey.
+        image = Image.new("RGB", (120, 90), (200, 200, 200))
+        image.paste((215, 212, 205), (30, 20, 90, 70))
+        seen = []
+
+        def fake_remove(model_input, session, only_mask):
+            seen.append(model_input)
+            return _garment_mask((120, 90), (30, 20, 90, 70))
+
+        with patch.dict("sys.modules", {"rembg": MagicMock(remove=fake_remove)}):
+            result = rembg_child.remove(image)
+
+        darkest, brightest = seen[0].convert("L").getextrema()
+        assert brightest - darkest > 200
+        assert result.convert("RGB").getpixel((60, 45)) == (215, 212, 205)
+
+    def test_the_cutout_is_the_photo_with_the_refined_mask_as_alpha(self):
+        mask = _garment_mask(value=150)  # the model only half sure, as on a white T-shirt
+        with patch.dict("sys.modules", {"rembg": MagicMock(remove=MagicMock(return_value=mask))}):
+            result = rembg_child.remove(_make_rgb_image(400, 300))
+
+        assert result.size == (400, 300)
+        assert result.getchannel("A").getpixel((200, 150)) == 255
+        assert result.getchannel("A").getpixel((10, 10)) == 0
+
+
+class TestRefineMask:
+    def test_a_garment_the_model_is_unsure_about_becomes_solid(self):
+        refined = rembg_child.refine_mask(_garment_mask(value=140))
+
+        assert refined.getpixel((200, 150)) == 255
+        assert refined.getpixel((20, 20)) == 0
+
+    def test_pixels_the_model_leans_against_stay_out(self):
+        refined = rembg_child.refine_mask(_garment_mask(value=100))
+
+        assert refined.getextrema() == (0, 0)
+
+    def test_holes_inside_the_garment_are_filled(self):
+        mask = _garment_mask()
+        mask.paste(40, (170, 120, 230, 180))  # a print the model took for background
+
+        refined = rembg_child.refine_mask(mask)
+
+        assert refined.getpixel((200, 150)) == 255
+
+    def test_specks_of_background_are_dropped(self):
+        mask = _garment_mask()
+        mask.paste(255, (10, 10, 16, 16))
+
+        refined = rembg_child.refine_mask(mask)
+
+        assert refined.getpixel((13, 13)) == 0
+        assert refined.getpixel((200, 150)) == 255
+
+    def test_a_second_garment_of_similar_size_is_kept(self):
+        mask = Image.new("L", (400, 300), 0)
+        mask.paste(255, (20, 50, 180, 250))
+        mask.paste(255, (220, 50, 380, 250))
+
+        refined = rembg_child.refine_mask(mask)
+
+        assert refined.getpixel((100, 150)) == 255
+        assert refined.getpixel((300, 150)) == 255
+        assert refined.getpixel((200, 150)) == 0
+
+    def test_a_thin_gap_the_model_missed_is_closed(self):
+        mask = _garment_mask(size=(1000, 800), box=(200, 200, 800, 600))
+        mask.paste(0, (200, 396, 800, 400))  # a dark trim across the body, 4px wide
+
+        refined = rembg_child.refine_mask(mask)
+
+        assert refined.getpixel((500, 398)) == 255
+
+    def test_a_garment_running_off_the_edge_stays_whole(self):
+        refined = rembg_child.refine_mask(_garment_mask(box=(0, 0, 400, 150)))
+
+        assert refined.getpixel((0, 0)) == 255
+        assert refined.getpixel((399, 140)) == 255
+        assert refined.getpixel((200, 290)) == 0
+
+    def test_the_outline_is_soft_and_the_size_is_kept(self):
+        refined = rembg_child.refine_mask(
+            _garment_mask(size=(2400, 1800), box=(600, 450, 1800, 1350))
+        )
+
+        assert refined.size == (2400, 1800)
+        edge = [refined.getpixel((x, 900)) for x in range(590, 611)]
+        assert any(0 < value < 255 for value in edge)
+
+    def test_an_empty_mask_stays_empty(self):
+        assert rembg_child.refine_mask(Image.new("L", (200, 100), 0)).getextrema() == (0, 0)
 
 
 class TestRembgProvider:
