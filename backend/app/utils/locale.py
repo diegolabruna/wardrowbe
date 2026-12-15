@@ -20,6 +20,8 @@ LANGUAGE_NAMES = {
     "fr": "French",
     "de": "German",
     "it": "Italian",
+    # Rioplatense, so AI descriptions use the same words as the UI (remera, buzo, campera).
+    "es": "Rioplatense Spanish (as spoken in Uruguay)",
 }
 
 

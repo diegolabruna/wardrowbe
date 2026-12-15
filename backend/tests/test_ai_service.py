@@ -42,6 +42,7 @@ class TestLocalizedDescription:
             ("fr", "French"),
             ("de", "German"),
             ("it", "Italian"),
+            ("es", "Rioplatense Spanish (as spoken in Uruguay)"),
         ],
     )
     @pytest.mark.asyncio

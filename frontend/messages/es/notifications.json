@@ -1,0 +1,102 @@
+{
+  "channels": {
+    "addChannel": "Agregar canal",
+    "addFailed": "No se pudo agregar el canal",
+    "channelAdded": "Canal agregado",
+    "channelDeleted": "Canal eliminado",
+    "channelDisabled": "Canal desactivado",
+    "channelEnabled": "Canal activado",
+    "channelType": "Tipo de canal",
+    "deleteChannel": "Eliminar canal",
+    "deleteConfirm": {
+      "description": "Se va a eliminar este canal de notificación y se van a dejar de enviar todas las notificaciones por él.",
+      "title": "¿Eliminar el canal de notificación?"
+    },
+    "description": "Agregá canales para recibir tus recomendaciones diarias de outfits",
+    "dialog": {
+      "description": "Configurá una nueva forma de recibir recomendaciones de outfits.",
+      "title": "Canal de notificación"
+    },
+    "fields": {
+      "accessToken": "Token de acceso",
+      "emailAddress": "Correo electrónico *",
+      "serverUrl": "URL del servidor",
+      "topic": "Tema *",
+      "webhookUrl": "URL del webhook *"
+    },
+    "helpers": {
+      "accessTokenOptional": "Obligatorio si tu servidor de ntfy usa autenticación",
+      "accessTokenServerDefault": "Dejalo vacío para usar el token de acceso configurado en este servidor",
+      "mattermostWebhook": "Creá un webhook entrante en la configuración de Mattermost",
+      "topicSubscribe": "Suscribite a este tema en tu app de ntfy"
+    },
+    "invalidConfig": "Configuración inválida",
+    "invalidConfigHint": "Esta configuración ya no se acepta, así que no se envía nada por este canal. Eliminalo y volvé a agregarlo.",
+    "mobileAppRegistered": "Registrado desde la app del celular",
+    "noChannels": "No hay canales de notificación configurados",
+    "noChannelsDesc": "Agregá un canal para empezar a recibir sugerencias de outfits",
+    "placeholders": {
+      "accessToken": "tk_...",
+      "emailAddress": "nombre@ejemplo.com"
+    },
+    "priority": "Prioridad {level}",
+    "test": "Probar",
+    "testFailed": "No se pudo enviar la notificación de prueba",
+    "testSent": "Se envió la notificación de prueba",
+    "title": "Canales de notificación",
+    "types": {
+      "email": "Correo electrónico",
+      "expo_push": "Push en la app del celular",
+      "mattermost": "Mattermost",
+      "ntfy": "Notificaciones push de ntfy"
+    },
+    "validation": {
+      "emailRequired": "El correo electrónico es obligatorio",
+      "topicRequired": "El tema es obligatorio para ntfy",
+      "webhookRequired": "La URL del webhook es obligatoria para Mattermost"
+    },
+    "webhookConfigured": "Webhook configurado"
+  },
+  "days": {
+    "friday": "Viernes",
+    "monday": "Lunes",
+    "saturday": "Sábado",
+    "sunday": "Domingo",
+    "thursday": "Jueves",
+    "tuesday": "Martes",
+    "wednesday": "Miércoles"
+  },
+  "deleteFailed": "No se pudo eliminar",
+  "schedule": {
+    "addFailed": "No se pudo agregar el horario",
+    "addSchedule": "Agregar horario",
+    "aiOff": "La IA integrada que elige estos outfits está desactivada en este servidor, así que estos horarios no envían nada hasta que se vuelva a activar.",
+    "dayLabel": "Día",
+    "deleteConfirm": {
+      "description": "Se va a eliminar este horario de envío.",
+      "title": "¿Eliminar el horario?"
+    },
+    "deleteSchedule": "Eliminar horario",
+    "description": "Elegí a qué hora querés recibir recomendaciones de outfits cada día",
+    "dialogDescription": "Configurá cuándo querés recibir recomendaciones de outfits.",
+    "noSchedules": "No hay horarios configurados",
+    "noSchedulesDesc": "Agregá un horario para recibir sugerencias diarias de outfits",
+    "notifyDayBefore": "Avisar el día anterior",
+    "notifyDayBeforeDesc": "Recibí la notificación la noche anterior con el pronóstico de mañana",
+    "notifyDayBeforeInfo": "Vas a recibir la notificación el {notifyDay} a las {time} para tu outfit del {outfitDay}.",
+    "notifyDayEvening": "{day} de noche",
+    "occasionLabel": "Ocasión",
+    "scheduleAdded": "Horario agregado",
+    "scheduleDeleted": "Horario eliminado",
+    "scheduleDisabled": "Horario desactivado",
+    "scheduleEnabled": "Horario activado",
+    "summary": "{time} - {occasion}",
+    "timeLabel": "Hora",
+    "title": "Horarios de envío",
+    "willNotifyDayBefore": "Avisa el día anterior",
+    "willNotifySameDay": "Avisa el mismo día"
+  },
+  "subtitle": "Configurá cómo y cuándo recibir recomendaciones de outfits",
+  "title": "Notificaciones",
+  "updateFailed": "No se pudo actualizar"
+}

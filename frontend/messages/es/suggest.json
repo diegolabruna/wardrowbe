@@ -1,0 +1,108 @@
+{
+  "baseItem": {
+    "all": "Todas",
+    "basePiece": "Prenda base",
+    "change": "Cambiar",
+    "chooseItem": "Elegí una prenda",
+    "chooseItemHint": "Elegí una camisa, un pantalón, unos zapatos o la prenda que quieras como base",
+    "clear": "Limpiar",
+    "dialogDescription": "Elegí una prenda de tu ropero para armar este outfit a partir de ella.",
+    "dialogTitle": "Elegí una prenda para tu outfit",
+    "mustInclude": "Obligatoria",
+    "remove": "Quitar",
+    "subtitle": "Elegí una camisa, un pantalón, unos zapatos o cualquier prenda que tenga que estar en el outfit",
+    "title": "Armar a partir de una prenda específica (opcional)"
+  },
+  "dismissOutfit": "Descartar outfit",
+  "error": "No se pudo generar la sugerencia de outfit. Probá de nuevo.",
+  "feedback": {
+    "commentsOptional": "Comentarios (opcional)",
+    "commentsPlaceholder": "¿Algo que quieras comentar sobre este outfit?",
+    "didYouWear": "¿Usaste este outfit?",
+    "didYouWearDesc": "Contanos si seguiste esta recomendación así aprendemos tus preferencias.",
+    "howDidItWork": "¿Qué tal te fue con este outfit?",
+    "itemsSelected": "{count, plural, one {# prenda seleccionada} other {# prendas seleccionadas}}",
+    "loadingMore": "Cargando más...",
+    "noItemsInWardrobe": "No hay prendas en el ropero",
+    "noMatch": "Ninguna prenda coincide con tu búsqueda",
+    "noWoreSomethingElse": "No, usé otra cosa",
+    "overallRating": "Calificación general",
+    "rateHowItWent": "Calificá cómo te fue",
+    "rateThisOutfit": "Calificá este outfit",
+    "searchWardrobe": "Buscá en tu ropero...",
+    "showingAll": "{count, plural, one {Mostrando # prenda} other {Mostrando las # prendas}}",
+    "submitError": "No se pudo enviar tu opinión",
+    "submitWithCount": "Enviar ({count})",
+    "submitted": "Opinión enviada",
+    "submitting": "Enviando...",
+    "tellUsWhatYouWore": "Contanos qué usaste",
+    "whatDidYouWear": "¿Qué usaste en su lugar?",
+    "whatDidYouWearDesc": "Elegí las prendas que usaste de verdad. Esto nos ayuda a aprender tus preferencias.",
+    "yesWoreIt": "Sí, lo usé"
+  },
+  "generating": "Armando tu look...",
+  "getSuggestion": "Pedir sugerencia",
+  "greeting": {
+    "afternoon": "Buenas tardes",
+    "evening": "Buenas noches",
+    "morning": "Buen día"
+  },
+  "location": {
+    "notSet": "Ubicación sin configurar",
+    "setDescription": "Agregá tu ubicación en Configuración para recibir sugerencias según el clima"
+  },
+  "loveIt": "Me encanta",
+  "occasionPrompt": "¿Para qué ocasión?",
+  "options": {
+    "allOptions": "Comparar todos",
+    "chooseThis": "Elegir este look",
+    "generateNew": "Generar 3 looks nuevos",
+    "optionNumber": "Opción {number}",
+    "singleView": "Ver de a uno",
+    "title": "{count} opciones de outfit"
+  },
+  "outfitPreview": {
+    "familyRatings": {
+      "average": "({rating} <star></star> prom.)",
+      "noRatings": "Todavía no hay calificaciones de la familia.",
+      "noRatingsPrompt": "Todavía no hay calificaciones de la familia. ¡Calificalo antes que nadie!",
+      "rate": "Calificar",
+      "title": "Calificaciones de la familia"
+    },
+    "imageRotated": "Imagen rotada",
+    "nextItem": "Prenda siguiente",
+    "noImage": "Sin imagen",
+    "previousItem": "Prenda anterior",
+    "rotateFailed": "No se pudo rotar la imagen",
+    "rotateLeft": "Rotar a la izquierda",
+    "rotateRight": "Rotar a la derecha",
+    "title": "Outfit: {occasion}",
+    "viewItemDetails": "Ver detalles de la prenda"
+  },
+  "startOver": "Empezar de nuevo",
+  "subtitle": "Encontremos el outfit perfecto para tu día",
+  "tip": "Consejo:",
+  "tryAnother": "Probar otro",
+  "weather": {
+    "feelsLike": "Sensación {temp}°",
+    "feelsLikeInline": "(sensación térmica {temp}°)",
+    "rainChance": "{chance}% de lluvia",
+    "windSpeed": "{speed} km/h"
+  },
+  "weatherHints": {
+    "cold": "Abrigate bien: hace bastante frío",
+    "hot": "Mejor algo liviano y fresco",
+    "mild": "Te vendría bien una campera liviana",
+    "nice": "Buen clima para cualquier estilo",
+    "rainy": "Llevá paraguas o una campera impermeable",
+    "windy": "Mejor algo que te proteja del viento"
+  },
+  "weatherOverride": {
+    "active": "Clima ajustado a mano",
+    "condition": "Condición",
+    "overrideWeather": "Ajustar el clima a mano",
+    "reset": "Restablecer",
+    "temperature": "Temperatura"
+  },
+  "yourOutfit": "Tu outfit"
+}

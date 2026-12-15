@@ -1,0 +1,188 @@
+{
+  "bulkActions": {
+    "deleteError": "No se pudieron eliminar los outfits",
+    "deletePartialFailed": "{count, plural, one {No se pudo eliminar # outfit} other {No se pudieron eliminar # outfits}}",
+    "deleteSuccess": "{count, plural, one {Se eliminó # outfit} other {Se eliminaron # outfits}}",
+    "select": "Seleccionar"
+  },
+  "bulkDelete": {
+    "confirmDescription": "Los outfits seleccionados se van a eliminar para siempre. Esta acción no se puede deshacer.",
+    "confirmTitle": "¿Eliminar {count, plural, one {# outfit} other {# outfits}}?",
+    "confirmTitleAll": "¿Eliminar {count, plural, one {el único outfit} other {los # outfits}}?"
+  },
+  "calendar": {
+    "legendOnDemand": "A pedido",
+    "legendScheduled": "Programado",
+    "monthlyCount": "{count, plural, one {# outfit} other {# outfits}} este mes",
+    "nextMonth": "Mes siguiente",
+    "noOutfitsOnDay": "No hay outfits este día",
+    "outfitCount": "{count, plural, one {# outfit} other {# outfits}}",
+    "previousMonth": "Mes anterior",
+    "weekDays": {
+      "fri": "Vi",
+      "mon": "Lu",
+      "sat": "Sá",
+      "sun": "Do",
+      "thu": "Ju",
+      "tue": "Ma",
+      "wed": "Mi"
+    }
+  },
+  "canvas": {
+    "empty": "Tocá las prendas de abajo para empezar a armar tu outfit",
+    "removeItem": "Quitar {name}"
+  },
+  "cards": {
+    "ai": "IA",
+    "external": "Externo",
+    "lookbookTemplate": "Plantilla del lookbook",
+    "outfitFallback": "Outfit: {occasion}",
+    "pairing": "Combinación",
+    "replacement": "Reemplazo",
+    "studio": "Estudio",
+    "wearSummary": "{count, plural, =0 {Todavía sin usar} one {Usado una vez, el {date}} other {Usado # veces, la última el {date}}}",
+    "woreInsteadFallback": "{occasion} (usado en su lugar)",
+    "worn": "Usado"
+  },
+  "cloneToLookbook": {
+    "defaultName": "{occasion} · {date}",
+    "description": "Ponele un nombre a este look para encontrarlo después y volver a usarlo.",
+    "errorEmpty": "Ingresá un nombre",
+    "name": "Nombre",
+    "namePlaceholder": "Brunch del viernes",
+    "saveError": "No se pudo guardar en el lookbook",
+    "saved": "Guardado en el lookbook",
+    "title": "Guardar en el lookbook"
+  },
+  "detail": {
+    "addedToToday": "Agregado a hoy",
+    "backToOutfits": "Volver a outfits",
+    "deleteConfirm": "¿Eliminar este outfit? No se puede deshacer.",
+    "deleteError": "No se pudo eliminar",
+    "deleted": "Outfit eliminado",
+    "items": "Prendas ({count})",
+    "lookbookTemplate": "Plantilla del lookbook",
+    "notWornYet": "Este look todavía no se usó. Hacé clic en \"Usar hoy\" para registrarlo.",
+    "saveToLookbook": "Guardar en el lookbook",
+    "seeAll": "Ver todo",
+    "stylingTip": "Consejo:",
+    "undated": "Sin fecha",
+    "wearToday": "Usar hoy",
+    "wearTodayError": "No se pudo registrar el uso de hoy",
+    "wornCount": "Usado {count, plural, one {# vez} other {# veces}}",
+    "wornOnAnotherDay": "Usado otro día",
+    "logWear": "Registrar uso",
+    "wearLogged": "Uso registrado"
+  },
+  "details": {
+    "addedItems": "La IA agregó {count, plural, one {# prenda} other {# prendas}}",
+    "aiAssistError": "Primero elegí al menos una prenda y una ocasión",
+    "aiFailed": "Falló la ayuda de la IA",
+    "aiNoSuggestions": "La IA no tiene prendas nuevas para sugerir",
+    "aiThinking": "La IA está pensando...",
+    "letAiFinish": "Dejá que la IA lo termine",
+    "name": "Nombre",
+    "namePlaceholder": "Brunch del viernes",
+    "nameRequired": "(obligatorio para el lookbook)",
+    "required": "obligatorio",
+    "occasion": "Ocasión",
+    "pickOccasion": "Elegí una ocasión antes de guardar.",
+    "skippedItem": "No se agregó {name}: ese lugar ya lo ocupa {other}",
+    "warnings": {
+      "multipleBottoms": "Elegiste más de una prenda de abajo.",
+      "noBottoms": "No elegiste ninguna prenda de abajo.",
+      "noFootwear": "No elegiste calzado.",
+      "noTop": "No elegiste ninguna prenda de arriba."
+    }
+  },
+  "empty": {
+    "ai": "Todavía no hay sugerencias de la IA.",
+    "all": "Todavía no hay outfits. ¡Armá tu primer look!",
+    "myLooks": "Todavía no hay plantillas en el lookbook.",
+    "notWorn": "No hay looks del lookbook sin usar.",
+    "pairings": "Todavía no hay combinaciones.",
+    "replacements": "Todavía no hay outfits de reemplazo.",
+    "worn": "Todavía no hay outfits usados."
+  },
+  "filters": {
+    "ai": "IA",
+    "all": "Todos",
+    "lookbook": "Mi lookbook",
+    "notWorn": "Sin usar",
+    "pairings": "Combinaciones",
+    "replacements": "Reemplazos",
+    "worn": "Usados"
+  },
+  "itemPicker": {
+    "loadingMore": "Cargando más...",
+    "noItems": "No se encontraron prendas",
+    "noMatch": "Ninguna prenda coincide con tu búsqueda",
+    "search": "Buscar en el ropero...",
+    "showingAll": "Mostrando {count, plural, one {# prenda} other {las # prendas}}"
+  },
+  "lineage": {
+    "fromLookbook": "De tu lookbook: {name}",
+    "replaces": "Reemplaza la sugerencia de {occasion}",
+    "replacesWithDate": "Reemplaza la sugerencia de {occasion} del {date}"
+  },
+  "loadError": "No se pudieron cargar los outfits",
+  "loadMore": "Cargar más",
+  "new": {
+    "discardChanges": "Descartar cambios",
+    "draft": {
+      "found": "Tenés un borrador sin guardar de tu última sesión. ¿Querés retomarlo?",
+      "resume": "Retomar",
+      "startFresh": "Empezar de cero"
+    },
+    "editOutfit": "Editar outfit",
+    "errors": {
+      "backToOutfits": "Volver a outfits",
+      "cannotEdit": "No podés editar este outfit",
+      "couldNotLoad": "No se pudo cargar este outfit",
+      "couldNotLoadDesc": "Puede que tu sesión haya vencido o que este outfit sea de otra cuenta.",
+      "genericError": "Algo salió mal al cargar este outfit. Revisá tu conexión y probá de nuevo.",
+      "notFound": "No se encontró el outfit",
+      "notFoundDesc": "Este outfit ya no existe. Puede que se haya eliminado desde otra pestaña o dispositivo."
+    },
+    "nameRequired": "Ponele un nombre a la entrada del lookbook antes de guardar",
+    "outfitUpdated": "Outfit actualizado",
+    "saveChanges": "Guardar cambios",
+    "saveError": "No se pudo guardar el outfit",
+    "saveToLookbook": "Guardar en el lookbook",
+    "savedAndMarkedWorn": "Guardado y marcado como usado",
+    "savedToLookbook": "Guardado en el lookbook",
+    "studio": "Estudio",
+    "tabs": {
+      "canvas": "Lienzo",
+      "details": "Detalles",
+      "emptyWardrobe": "Todavía no hay prendas en tu ropero. Primero agregá algunas.",
+      "yourWardrobe": "Tu ropero"
+    },
+    "validation": {
+      "needItem": "Elegí al menos una prenda",
+      "needItemAndOccasion": "Elegí al menos una prenda y una ocasión",
+      "needOccasion": "Elegí una ocasión"
+    },
+    "wearToday": "Usar hoy",
+    "worn": {
+      "backToOutfit": "Volver al outfit",
+      "description": "Los outfits usados no se pueden editar porque son parte de tu historial de uso.",
+      "saveAsNew": "Guardar como nuevo",
+      "title": "Este outfit ya se usó"
+    }
+  },
+  "newOutfit": "Nuevo outfit",
+  "search": "Buscar en el lookbook...",
+  "sort": {
+    "label": "Ordenar el lookbook",
+    "leastWorn": "Menos usados",
+    "newest": "Más nuevos primero",
+    "wornLongestAgo": "Usados hace más tiempo"
+  },
+  "subtitle": "Tus looks, los outfits que usaste y las sugerencias de la IA",
+  "title": "Outfits",
+  "totalCount": "{count} en total",
+  "viewCalendar": "Calendario",
+  "viewList": "Lista",
+  "viewToggle": "Cambiar vista"
+}

@@ -1,0 +1,69 @@
+{
+  "insightColorHeavy": "Hay un color que predomina en tu ropero: {color} ({percent}). ¡Probá sumar variedad!",
+  "insightGreatTaste": "¡Buen gusto! Aceptás el {percent} de las sugerencias.",
+  "insightLimitedColors": "Tu ropero tiene poca variedad de colores. ¡Animate a probar colores nuevos!",
+  "insightManyRejections": "Rechazás muchas sugerencias. Probá actualizar tus preferencias de estilo.",
+  "insightMoreBottomsThanTops": "Tenés más prendas de abajo que de arriba. ¡Probá sumar algunas camisas!",
+  "insightMoreTopsThanBottoms": "Tenés muchas más prendas de arriba que de abajo. ¡Probá sumar pantalones o polleras!",
+  "insightMostlyLayers": "La mayoría de tus prendas de arriba son capas, como cárdigans y chalecos. ¡Sumá algunos básicos para usar debajo!",
+  "insightNeverWorn": "{count, plural, one {Tenés # prenda que nunca usaste. ¡Probá combinarla!} other {Tenés # prendas que nunca usaste. ¡Probá combinarlas!}}",
+  "insightNoOutfitsThisWeek": "No generaste ningún outfit esta semana. ¡Probá pedir una sugerencia!",
+  "insightStartAdding": "¡Empezá agregando algunas prendas a tu ropero!",
+  "insights": {
+    "acceptanceTrend": {
+      "description": "Cómo respondiste a las sugerencias a lo largo del tiempo",
+      "title": "Evolución de la tasa de aceptación"
+    },
+    "colorDistribution": {
+      "description": "Los colores más comunes en tu ropero",
+      "noData": "Todavía no hay datos de colores",
+      "title": "Distribución de colores"
+    },
+    "itemTypes": {
+      "description": "Desglose por tipo de prenda",
+      "noData": "Todavía no hay prendas",
+      "title": "Tipos de prenda"
+    },
+    "leastWorn": {
+      "description": "Probá usar estas",
+      "noData": "¡Seguí registrando!",
+      "title": "Menos usadas"
+    },
+    "mostWorn": {
+      "description": "Tus favoritas",
+      "noData": "¡Empezá a registrar tus outfits!",
+      "title": "Más usadas"
+    },
+    "neverWorn": {
+      "description": "¿Es hora de probarlas?",
+      "noData": "¡Ya usaste todas las prendas!",
+      "title": "Nunca usadas"
+    },
+    "title": "Observaciones"
+  },
+  "loadError": "No se pudieron cargar las estadísticas. Probá de nuevo.",
+  "percent": "{value}%",
+  "stats": {
+    "acceptanceRate": {
+      "description": "de sugerencias aceptadas",
+      "title": "Tasa de aceptación"
+    },
+    "avgRating": "Calificación promedio: {rating}/5",
+    "outfitsGenerated": {
+      "description": "{count} esta semana",
+      "title": "Outfits generados"
+    },
+    "totalItems": {
+      "description": "{count} listas para usar",
+      "title": "Prendas en total"
+    },
+    "totalWears": {
+      "description": "Registrá tus outfits",
+      "noData": "Todavía no hay datos",
+      "title": "Usos en total"
+    }
+  },
+  "subtitle": "Observaciones y estadísticas de tu ropero",
+  "title": "Estadísticas",
+  "wearCount": "{count}x"
+}

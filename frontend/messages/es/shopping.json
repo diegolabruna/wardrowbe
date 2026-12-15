@@ -1,0 +1,37 @@
+{
+  "addFailed": "No se pudo agregar a tu ropero",
+  "added": "Agregada a tu ropero",
+  "addedToast": "Agregada a tu ropero. La IA la va a etiquetar en un momento.",
+  "boughtIt": "La compré: agregar al ropero",
+  "checkAnother": "Chequear otra",
+  "checking": "Comparando con tu ropero…",
+  "choosePhoto": "Elegir de la galería",
+  "colorAndType": "{type} · {color}",
+  "detected": "Detectado: {description}",
+  "emptyWardrobe": "Tu ropero está vacío, así que todavía no hay con qué comparar.",
+  "failed": "El chequeo no funcionó. Probá de nuevo.",
+  "goToWardrobe": "Agregá tu ropa",
+  "hint": "La foto solo se usa para este chequeo y no se guarda.",
+  "level": {
+    "different": "Distinta",
+    "same": "La misma prenda",
+    "similar": "Parecida"
+  },
+  "matchesTitle": "Lo que ya tenés",
+  "neverWorn": "Nunca usada",
+  "noMatches": "No hay nada parecido en tu ropero.",
+  "pairsTitle": "Combina bien con",
+  "percent": "{value}%",
+  "photoAlt": "Foto de la prenda en la tienda",
+  "similarityLabel": "Similitud",
+  "subtitle": "Sacale una foto a una prenda en la tienda para ver si ya tenés algo parecido.",
+  "tagsOnly": "Comparado solo por etiquetas: esta vez la IA no pudo mirar las fotos, así que tomalo como una guía aproximada.",
+  "takePhoto": "Sacar una foto",
+  "title": "Chequeo de compras",
+  "verdict": {
+    "buy": "Dale, compralo",
+    "consider": "Pensalo bien",
+    "skip": "Ya lo tenés"
+  },
+  "wornTimes": "{count, plural, one {Usada una vez} other {Usada {count} veces}}"
+}

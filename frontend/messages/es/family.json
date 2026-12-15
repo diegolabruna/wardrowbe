@@ -1,0 +1,102 @@
+{
+  "createFamily": "Crear familia",
+  "createFamilyDesc": "Creá una familia nueva e invitá a sus integrantes",
+  "editName": "Editar nombre",
+  "familyName": "Nombre de la familia",
+  "familyNameExample": "p. ej., Familia Pérez",
+  "familyNamePlaceholder": "Nombre de la familia",
+  "familyOutfits": {
+    "description": "Mirá y calificá los outfits de tu familia",
+    "openFeed": "Abrir novedades de la familia",
+    "title": "Outfits de la familia"
+  },
+  "feed": {
+    "lookbook": "Del lookbook",
+    "noFamily": {
+      "description": "Creá una familia o unite a una para ver y calificar los outfits de los demás.",
+      "setUpFamily": "Configurar familia",
+      "title": "Primero unite a una familia"
+    },
+    "noMembers": {
+      "description": "Invitá a los integrantes de tu familia para empezar a ver y calificar los outfits de los demás.",
+      "inviteMembers": "Invitar integrantes",
+      "manageFamily": "Administrar familia",
+      "title": "Todavía no hay otros integrantes"
+    },
+    "noOutfits": {
+      "description": "{member} todavía no recibió recomendaciones de outfits. ¡Volvé a fijarte más tarde!",
+      "title": "Todavía no hay outfits"
+    },
+    "rateOutfit": "Calificar el outfit de {member}",
+    "ratingCount": "({count, plural, one {{count} calificación} other {{count} calificaciones}})",
+    "subtitle": "Mirá y calificá los outfits de tu familia",
+    "title": "Novedades de la familia",
+    "unknownMember": "Esta persona",
+    "unknownMemberShort": "esta persona"
+  },
+  "invalidInviteCode": "Código de invitación inválido. Revisalo y probá de nuevo.",
+  "inviteCode": "Código de invitación",
+  "inviteCodeExample": "p. ej., ABC123XY",
+  "inviteCodeSection": {
+    "copyCode": "Copiar código de invitación",
+    "description": "Compartí este código con tu familia para que se puedan unir",
+    "regenerateCode": "Generar un código de invitación nuevo",
+    "title": "Código de invitación"
+  },
+  "inviteEmailPlaceholder": "correo@ejemplo.com",
+  "joinFamily": "Unirse a una familia",
+  "joinFamilyDesc": "Unite a una familia existente con un código de invitación",
+  "leaveConfirm": {
+    "description": "¿Seguro que querés salir de {name}? Podés volver a unirte más adelante con un código de invitación.",
+    "title": "¿Salir de la familia?"
+  },
+  "leaveFamily": "Salir de la familia",
+  "members": {
+    "description": "Las personas de tu familia",
+    "removeConfirm": {
+      "description": "¿Seguro que querés quitar a {name} de la familia?",
+      "title": "¿Quitar integrante?"
+    },
+    "removeMember": "Quitar a {name}",
+    "title": "Integrantes"
+  },
+  "pendingInvites": {
+    "cancelInvite": "Cancelar la invitación a {email}",
+    "description": "Invitaciones que todavía no se aceptaron",
+    "expires": "Vence el {date}",
+    "title": "Invitaciones pendientes"
+  },
+  "ratings": {
+    "addComment": "Agregá un comentario (opcional)",
+    "ratingRemoved": "Calificación eliminada",
+    "ratingSubmitted": "¡Calificación enviada!",
+    "ratingUpdated": "¡Calificación actualizada!",
+    "removeError": "No se pudo eliminar la calificación",
+    "removeRating": "Eliminar tu calificación",
+    "selectRating": "Elegí una calificación",
+    "submitError": "No se pudo enviar la calificación",
+    "submitRating": "Enviar calificación",
+    "updateRating": "Actualizar calificación",
+    "yourRating": "Tu calificación:"
+  },
+  "roles": {
+    "admin": "Administrador",
+    "member": "Integrante"
+  },
+  "sendInvite": "Enviar invitación",
+  "sendInviteDesc": "Invitá a alguien por correo electrónico",
+  "subtitle": "Creá una familia o unite a una para compartir la experiencia del ropero",
+  "title": "Familia",
+  "toasts": {
+    "codeRegenerateFailed": "No se pudo generar un código nuevo. Probá de nuevo.",
+    "codeRegenerated": "¡Se generó un código de invitación nuevo!",
+    "createFailed": "No se pudo crear la familia. Probá de nuevo.",
+    "created": "¡Familia creada!",
+    "inviteFailed": "No se pudo enviar la invitación",
+    "inviteNotEmailed": "La invitación se guardó, pero no se pudo enviar el correo. Compartí el código de invitación directamente.",
+    "inviteSent": "¡Invitación enviada!",
+    "joined": "¡Te uniste a la familia!",
+    "nameUpdateFailed": "No se pudo actualizar el nombre de la familia",
+    "nameUpdated": "Nombre de la familia actualizado"
+  }
+}

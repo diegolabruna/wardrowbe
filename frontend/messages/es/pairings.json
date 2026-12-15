@@ -1,0 +1,37 @@
+{
+  "allItemTypes": "Todos los tipos de prenda",
+  "card": {
+    "badge": "Combinación",
+    "builtAround": "Armada en torno a:",
+    "deleteError": "No se pudo eliminar la combinación",
+    "deletePairing": "Eliminar combinación",
+    "deleted": "Combinación eliminada",
+    "externalBadge": "Externa",
+    "rateThisPairing": "Calificar esta combinación",
+    "tip": "Consejo:",
+    "updateRating": "Actualizar calificación"
+  },
+  "empty": {
+    "description": "Elegí una prenda de tu ropero y usá \"Buscar outfits que combinen\" para descubrir combinaciones que quedan bien juntas.",
+    "goToWardrobe": "Ir al ropero",
+    "title": "Todavía no hay combinaciones"
+  },
+  "generate": {
+    "colorAndType": "{type} · {color}",
+    "description": "La IA va a crear outfits completos con esta prenda",
+    "failed": "No se pudieron generar las combinaciones",
+    "generate": "Generar outfits",
+    "generating": "Generando...",
+    "numOutfits": "Cantidad de outfits",
+    "numOutfitsDesc": "Más outfits = más variedad, pero se tarda más en generarlos",
+    "success": "{count, plural, one {¡Se creó {count} outfit!} other {¡Se crearon {count} outfits!}}",
+    "successDesc": "Miralos en la sección Combinaciones",
+    "title": "Buscar outfits que combinen",
+    "viewPairings": "Ver combinaciones"
+  },
+  "itemTypeOption": "{type} ({count})",
+  "loadError": "No se pudieron cargar las combinaciones. Probá de nuevo.",
+  "pairingCount": "{count, plural, one {{count} combinación} other {{count} combinaciones}}",
+  "subtitle": "Combinaciones de outfits generadas por IA en torno a tus prendas",
+  "title": "Combinaciones"
+}

@@ -1,0 +1,42 @@
+{
+  "card": {
+    "accept": "Aceptar",
+    "acceptFailed": "No se pudo aceptar el outfit",
+    "didntWearThis": "No lo usé",
+    "dismiss": "Descartar",
+    "dismissFailed": "No se pudo descartar el outfit",
+    "familyLabel": "Familia:",
+    "itemFallback": "Prenda",
+    "outfitAccepted": "Outfit aceptado",
+    "outfitDismissed": "Outfit descartado",
+    "rate": "Calificar",
+    "tip": "Consejo:",
+    "update": "Actualizar",
+    "viewItemDetails": "Ver detalles de la prenda",
+    "woreInstead": "En su lugar usé:"
+  },
+  "empty": {
+    "description": "Tu historial de sugerencias de outfits va a aparecer acá cuando empieces a recibir sugerencias.",
+    "getFirstSuggestion": "Pedí tu primera sugerencia",
+    "title": "Sin historial de sugerencias"
+  },
+  "filters": {
+    "allOccasions": "Todas las ocasiones",
+    "allStatus": "Todos los estados"
+  },
+  "loadError": "No se pudo cargar el historial. Probá de nuevo.",
+  "noOutfitsForDate": "No hay outfits para el {date}",
+  "outfitCount": "{count, plural, one {# outfit} other {# outfits}}",
+  "status": {
+    "accepted": "Aceptado",
+    "expired": "Vencido",
+    "pending": "Pendiente",
+    "rejected": "Rechazado",
+    "sent": "Enviado",
+    "skipped": "Salteado",
+    "viewed": "Visto",
+    "worn": "Usado"
+  },
+  "subtitle": "Mirá tus sugerencias de outfits anteriores",
+  "title": "Historial"
+}

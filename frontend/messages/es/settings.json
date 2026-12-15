@@ -1,0 +1,150 @@
+{
+  "account": {
+    "description": "Tu información de perfil",
+    "email": "Correo electrónico",
+    "name": "Nombre",
+    "title": "Cuenta"
+  },
+  "aiEndpoints": {
+    "active": "Activo",
+    "addEndpoint": "Agregar endpoint",
+    "connected": "Conectado",
+    "description": "Configurá endpoints de IA para analizar imágenes. Se prueban en orden, de arriba hacia abajo.",
+    "disabled": "Desactivado",
+    "error": "Error de conexión",
+    "fallbackName": "Endpoint n.º {number}",
+    "fields": {
+      "name": "Nombre",
+      "textModel": "Modelo de texto",
+      "url": "URL",
+      "visionModel": "Modelo de visión"
+    },
+    "modelsAvailable": "{count, plural, one {{count} modelo disponible} other {{count} modelos disponibles}}",
+    "moveDown": "Bajar {name}",
+    "moveUp": "Subir {name}",
+    "noEndpoints": "No hay endpoints personalizados configurados. Se usa la configuración predeterminada del servidor.",
+    "placeholders": {
+      "name": "p. ej., Ollama local"
+    },
+    "removeEndpoint": "Quitar {name}",
+    "testConnection": "Probar conexión",
+    "testFailed": "No se pudo probar el endpoint",
+    "textModels": "Texto: {models}",
+    "title": "Endpoints de IA",
+    "visionModels": "Visión: {models}"
+  },
+  "body": {
+    "bodyLabel": "Cuerpo",
+    "description": "Ayudá a la IA a recomendarte outfits que te queden mejor",
+    "errors": {
+      "positiveNumber": "{field} tiene que ser un número positivo"
+    },
+    "fields": {
+      "chest": "Pecho / Busto",
+      "height": "Altura",
+      "hips": "Cadera",
+      "inseam": "Largo de entrepierna",
+      "waist": "Cintura",
+      "weight": "Peso"
+    },
+    "imperial": "Sistema imperial (in/lbs)",
+    "metric": "Sistema métrico (cm/kg)",
+    "saveError": "No se pudieron guardar las medidas",
+    "saveMeasurements": "Guardar medidas",
+    "saved": "Medidas guardadas",
+    "sizeFields": {
+      "dressSize": "Talle de vestido",
+      "pantsSize": "Talle de pantalón",
+      "shirtSize": "Talle de camisa",
+      "shoeSize": "Número de calzado"
+    },
+    "sizePlaceholders": {
+      "dress_size": "p. ej., US 8, EU 38",
+      "pants_size": "p. ej., W32 L32, EU 48",
+      "shirt_size": "p. ej., M, L, XL",
+      "shoe_size": "p. ej., US 10, EU 43"
+    },
+    "sizesLabel": "Talles",
+    "title": "Medidas corporales",
+    "unitSystem": "Sistema de unidades"
+  },
+  "colors": {
+    "colorsToAvoid": "Colores a evitar",
+    "description": "Elegí los colores que te encantan y los que preferís evitar en las recomendaciones",
+    "favoriteColors": "Colores favoritos"
+  },
+  "confirmReset": "¿Seguro que querés volver todas las preferencias a los valores predeterminados?",
+  "location": {
+    "approximateDetected": "Se completó una ubicación aproximada. Revisala y después guardá.",
+    "approximateDetectedWithReason": "{reason} Se completó una ubicación aproximada. Revisala y después guardá.",
+    "cityLabel": "Ciudad / nombre del lugar (opcional)",
+    "cityPlaceholder": "p. ej., Montevideo, Uruguay",
+    "description": "Configurá tu ubicación para recibir recomendaciones de outfits según el clima",
+    "detected": "Se detectó la ubicación. Revisala y después guardá.",
+    "errors": {
+      "geolocationDenied": "Se denegó el acceso a la ubicación.",
+      "geolocationFailedGeneric": "No se pudo obtener la ubicación exacta.",
+      "geolocationTimeout": "Se agotó el tiempo para obtener la ubicación.",
+      "geolocationUnavailable": "La ubicación no está disponible en este momento.",
+      "geolocationUnsupported": "Tu navegador no admite geolocalización.",
+      "invalidCoordinates": "Ingresá valores válidos de latitud y longitud",
+      "latitudeRange": "La latitud tiene que estar entre -90 y 90",
+      "longitudeRange": "La longitud tiene que estar entre -180 y 180",
+      "saveFailed": "No se pudo guardar la ubicación. Probá de nuevo.",
+      "unableToDetect": "No se pudo detectar tu ubicación."
+    },
+    "latitude": "Latitud",
+    "longitude": "Longitud",
+    "required": "La ubicación es necesaria para las recomendaciones de outfits según el clima.",
+    "saveLocation": "Guardar ubicación",
+    "saved": "Se guardaron la ubicación y la zona horaria",
+    "selectTimezone": "Elegí la zona horaria",
+    "timezone": "Zona horaria",
+    "title": "Ubicación",
+    "useMyLocation": "Usar mi ubicación"
+  },
+  "recommendations": {
+    "avoidRepeatDays": "No repetir prendas durante (días)",
+    "defaultOccasion": "Ocasión predeterminada",
+    "description": "Personalizá cómo se generan las recomendaciones de outfits",
+    "no": "No",
+    "preferUnderused": "Priorizar prendas poco usadas",
+    "title": "Configuración de recomendaciones",
+    "varietyLevel": "Nivel de variedad",
+    "varietyOptions": {
+      "high": "Alta (probar combinaciones nuevas)",
+      "low": "Baja (quedarse con las favoritas)",
+      "moderate": "Moderada"
+    },
+    "yes": "Sí"
+  },
+  "reset": "Restablecer",
+  "styleProfile": {
+    "description": "Ajustá cuánto te gusta cada estilo en las recomendaciones de outfits",
+    "title": "Perfil de estilo"
+  },
+  "subtitle": "Administrá tus preferencias y la configuración de tu cuenta",
+  "temperature": {
+    "celsius": "Celsius (°C)",
+    "coldThreshold": "Umbral de frío ({unit})",
+    "description": "Ajustá cómo se adaptan las recomendaciones al clima",
+    "fahrenheit": "Fahrenheit (°F)",
+    "hotThreshold": "Umbral de calor ({unit})",
+    "layering": "Preferencia de capas",
+    "layeringOptions": {
+      "heavy": "Muchas capas",
+      "minimal": "Pocas capas",
+      "moderate": "Algunas capas"
+    },
+    "sensitivity": "Sensibilidad a la temperatura",
+    "sensitivityOptions": {
+      "high": "Me da frío enseguida",
+      "low": "Me da calor enseguida",
+      "normal": "Término medio"
+    },
+    "title": "Temperatura y comodidad",
+    "unit": "Unidad de temperatura"
+  },
+  "title": "Configuración",
+  "unsavedChanges": "Tenés cambios sin guardar. ¿Querés salir de esta página?"
+}

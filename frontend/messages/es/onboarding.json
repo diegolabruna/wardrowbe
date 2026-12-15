@@ -1,0 +1,80 @@
+{
+  "complete": {
+    "description": "Tu ropero está listo. ¡Empezá a agregar ropa y recibí sugerencias de outfits personalizadas!",
+    "finishing": "Terminando...",
+    "goToDashboard": "Ir al inicio",
+    "setupFailed": "No se pudo completar la configuración. Probá de nuevo.",
+    "title": "¡Todo listo!"
+  },
+  "family": {
+    "createFamily": "Crear familia",
+    "createFamilyDesc": "Creá una familia nueva",
+    "description": "Creá una familia o unite a una para compartir la experiencia del ropero",
+    "error": "No se pudo configurar la familia. Probá de nuevo.",
+    "familyName": "Nombre de la familia",
+    "familyNamePlaceholder": "p. ej., Familia Pérez",
+    "inviteCode": "Código de invitación",
+    "inviteCodePlaceholder": "p. ej., ABC123XY",
+    "joinFamily": "Unirse a una familia",
+    "joinFamilyDesc": "Usá un código de invitación",
+    "joinSuccess": "¡Te uniste a la familia!",
+    "success": "¡Familia creada!",
+    "title": "Configurar la familia"
+  },
+  "firstItem": {
+    "addToWardrobe": "Agregar al ropero",
+    "chooseDifferentPhoto": "Elegir otra foto",
+    "description": "Sacale una foto a una prenda o subí una imagen",
+    "formatHint": "PNG, JPG o HEIC",
+    "previewAlt": "Vista previa",
+    "title": "Agregá tu primera prenda",
+    "typeLabel": "¿Qué tipo de prenda es?",
+    "typePlaceholder": "Elegí el tipo...",
+    "uploadError": "No se pudo subir la prenda. Probá de nuevo.",
+    "uploadPrompt": "Hacé clic para subir o sacar una foto",
+    "uploadSuccess": "¡Prenda agregada a tu ropero!"
+  },
+  "location": {
+    "cityLabel": "Ciudad / nombre del lugar",
+    "cityPlaceholder": "p. ej., Montevideo, Uruguay",
+    "description": "La usamos para darte sugerencias de outfits acordes al clima",
+    "detectLocation": "Detectar mi ubicación",
+    "locationError": "No se pudo detectar la ubicación. Ingresala a mano.",
+    "locationSuccess": "¡Ubicación configurada!",
+    "orManual": "O ingresala a mano",
+    "saveError": "No se pudo guardar la ubicación. Probá de nuevo.",
+    "title": "Tu ubicación"
+  },
+  "skipForNow": "Saltear por ahora",
+  "steps": {
+    "family": "Familia",
+    "firstItem": "Primera prenda",
+    "location": "Ubicación",
+    "style": "Estilo",
+    "welcome": "Bienvenida"
+  },
+  "style": {
+    "colorsToAvoid": "Colores a evitar",
+    "colorsToAvoidDesc": "Tocá los colores que preferís no usar",
+    "description": "Ayudanos a entender tus preferencias de estilo",
+    "favoriteColors": "Colores favoritos",
+    "favoriteColorsDesc": "Tocá los colores que te encanta usar",
+    "percentValue": "{value}%",
+    "saveError": "No se pudieron guardar las preferencias de estilo.",
+    "saveSuccess": "¡Preferencias de estilo guardadas!",
+    "styleProfile": "Perfil de estilo",
+    "styleProfileDesc": "Ajustá cuánto te gusta cada estilo",
+    "title": "Tu estilo"
+  },
+  "welcome": {
+    "description": "Configuremos tu ropero digital en unos pocos pasos.",
+    "feature1": "Sacale fotos a tu ropa",
+    "feature1Desc": "Nuestra IA etiqueta automáticamente colores, estilos y más",
+    "feature2": "Recibí outfits personalizados",
+    "feature2Desc": "Recomendaciones diarias según el clima y tu estilo",
+    "feature3": "Compartí con tu familia",
+    "feature3Desc": "Cada uno puede tener su propio ropero personalizado",
+    "getStarted": "Empezar",
+    "greeting": "¡Te damos la bienvenida a Wardrowbe{name}!"
+  }
+}
