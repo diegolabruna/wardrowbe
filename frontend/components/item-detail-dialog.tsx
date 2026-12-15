@@ -552,22 +552,6 @@ export function ItemDetailDialog({ item, open, onOpenChange }: ItemDetailDialogP
                     )}
                   </Button>
                 )}
-                {item.original_image_path && (
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={handleRestoreOriginal}
-                    disabled={restoreOriginal.isPending}
-                    title={t('titles.undoBackgroundRemoval')}
-                    aria-label={t('titles.undoBackgroundRemoval')}
-                  >
-                    {restoreOriginal.isPending ? (
-                      <Loader2 className="h-5 w-5 animate-spin" />
-                    ) : (
-                      <Undo2 className="h-5 w-5" />
-                    )}
-                  </Button>
-                )}
                 <Button
                   variant="ghost"
                   size="icon"
@@ -691,6 +675,25 @@ export function ItemDetailDialog({ item, open, onOpenChange }: ItemDetailDialogP
                     </>
                   );
                 })()}
+                {/* On the photo itself rather than in the action row: on a phone that row
+                    scrolls sideways and an icon at its end is never seen, so a bad cut-out
+                    looked permanent. */}
+                {item.original_image_path && activeImageIndex === 0 && !isAnalyzing && (
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    className="absolute left-2 top-2 h-8 gap-1.5 shadow-md"
+                    onClick={handleRestoreOriginal}
+                    disabled={restoreOriginal.isPending}
+                  >
+                    {restoreOriginal.isPending ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      <Undo2 className="h-4 w-4" />
+                    )}
+                    {t('titles.undoBackgroundRemoval')}
+                  </Button>
+                )}
                 {isAnalyzing && (
                   <div className="absolute inset-0 bg-black/60 flex flex-col items-center justify-center gap-2">
                     <Loader2 className="h-8 w-8 text-white animate-spin" />

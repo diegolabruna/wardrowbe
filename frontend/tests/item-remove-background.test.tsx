@@ -208,6 +208,35 @@ describe('remove background in the item dialog', () => {
   })
 })
 
+describe('undo background removal in the item dialog', () => {
+  const backup = { original_image_path: 'u1/original.jpg' } as Partial<Item>
+  const undoButton = () => screen.queryByRole('button', { name: itemDetail.titles.undoBackgroundRemoval })
+
+  it('offers it on the photo, as a labelled button, once the background is gone', () => {
+    renderDialog(makeClient(), backup)
+    expect(undoButton()).toHaveTextContent(itemDetail.titles.undoBackgroundRemoval)
+  })
+
+  it('restores the original photo', async () => {
+    vi.mocked(api.post).mockResolvedValue({ ...item, original_image_path: null })
+    renderDialog(makeClient(), backup)
+    fireEvent.click(undoButton()!)
+
+    await waitFor(() => expect(toast.success).toHaveBeenCalledWith(itemDetail.actions.originalRestored))
+    expect(api.post).toHaveBeenCalledWith('/items/i1/restore-original')
+  })
+
+  it('is not offered for a photo that was never cut out', () => {
+    renderDialog(makeClient())
+    expect(undoButton()).not.toBeInTheDocument()
+  })
+
+  it('is not offered while a job is running on the photo', () => {
+    renderDialog(makeClient(), { ...backup, status: 'processing', processing_kind: 'background_removal' })
+    expect(undoButton()).not.toBeInTheDocument()
+  })
+})
+
 describe('replace photo in the item dialog', () => {
   const chooseFile = () => {
     const input = document.querySelector('input[type="file"]') as HTMLInputElement
