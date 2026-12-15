@@ -1,0 +1,14 @@
+# Rutas del túnel "wardrowbe-mac" (administrado desde acá, no desde el panel de Cloudflare).
+# El túnel y su credencial vienen de TUNNEL_TOKEN en .env. Como el Ingress del cluster:
+# /api/v1 directo al backend (subidas de fotos y el chequeo de compras, que espera a
+# Gemini) y el resto a la web.
+no-autoupdate: true
+management-diagnostics: false
+
+ingress:
+  - hostname: ropa.labruna.net
+    path: ^/api/v1(/|$)
+    service: http://backend:8000
+  - hostname: ropa.labruna.net
+    service: http://frontend:3000
+  - service: http_status:404

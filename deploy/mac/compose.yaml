@@ -1,0 +1,164 @@
+# Wardrowbe en la Mac, publicado en ropa.labruna.net por un Cloudflare Tunnel propio.
+# Es lo mismo que corría en el cluster (argo-config/manifests/wardrowbe): mismas imágenes,
+# misma config y los mismos límites de memoria. Ver README.md.
+#
+#   docker compose -f deploy/mac/compose.yaml up -d
+name: wardrowbe
+
+# Lo que comparten el backend, los dos workers y la migración (envFrom en el cluster).
+x-backend-env: &backend-env
+  DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/wardrobe
+  REDIS_URL: redis://redis:6379
+  SECRET_KEY: ${SECRET_KEY:?falta SECRET_KEY en deploy/mac/.env}
+  AI_API_KEY: ${AI_API_KEY:?falta AI_API_KEY en deploy/mac/.env}
+  STORAGE_PATH: /data/uploads
+  APP_URL: https://ropa.labruna.net
+  # cloudflared le pasa al backend el X-Forwarded-For de Cloudflare, cuyo último elemento
+  # es la IP real del visitante.
+  TRUSTED_PROXY_COUNT: "1"
+  LOG_LEVEL: INFO
+  MAX_UPLOAD_SIZE_MB: "15"
+  AI_BASE_URL: https://generativelanguage.googleapis.com/v1beta/openai
+  AI_VISION_MODEL: gemini-3.1-flash-lite
+  AI_TEXT_MODEL: gemini-3.1-flash-lite
+  # Gemini 3 no deja apagar el razonamiento: "none" lo rechaza.
+  AI_REASONING_EFFORT: low
+  AI_TIMEOUT: "120"
+  AI_MAX_RETRIES: "3"
+  AI_TAGGING_CONCURRENCY: "2"
+  AI_INTERNAL_ENABLED: "true"
+  IMAGE_WORKER_CONCURRENCY: "1"
+  MAX_IMAGE_MEGAPIXELS: "50"
+  BG_REMOVAL_PROVIDER: rembg
+  BG_REMOVAL_MODEL: u2net
+
+x-backend: &backend
+  image: ghcr.io/diegolabruna/wardrowbe:backend-sha-${WARDROWBE_SHA:?falta WARDROWBE_SHA en deploy/mac/.env}
+  restart: unless-stopped
+  environment: *backend-env
+  volumes:
+    - uploads:/data/uploads
+  depends_on:
+    migrate:
+      condition: service_completed_successfully
+    redis:
+      condition: service_healthy
+
+services:
+  postgres:
+    image: postgres:16.16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: wardrobe
+      POSTGRES_USER: ${POSTGRES_USER:?falta POSTGRES_USER en deploy/mac/.env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?falta POSTGRES_PASSWORD en deploy/mac/.env}
+    # La misma afinación chica que en el cluster.
+    command:
+      - postgres
+      - -c
+      - max_connections=40
+      - -c
+      - shared_buffers=64MB
+      - -c
+      - work_mem=4MB
+      - -c
+      - maintenance_work_mem=32MB
+      - -c
+      - effective_cache_size=128MB
+      - -c
+      - max_wal_size=256MB
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d wardrobe"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    mem_limit: 256m
+
+  # Sin disco, como en el cluster: cola de arq, límites y caché del clima.
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    mem_limit: 64m
+
+  # alembic upgrade head antes de levantar el backend (el Job de la wave 1 en el cluster).
+  # Al cambiar WARDROWBE_SHA, `up -d` lo corre de nuevo.
+  migrate:
+    image: ghcr.io/diegolabruna/wardrowbe:backend-sha-${WARDROWBE_SHA}
+    command: ["alembic", "upgrade", "head"]
+    environment: *backend-env
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  backend:
+    <<: *backend
+    # Valida el login contra el OIDC de Access (los workers no lo usan).
+    environment:
+      <<: *backend-env
+      OIDC_ISSUER_URL: ${OIDC_ISSUER_URL:?falta OIDC_ISSUER_URL en deploy/mac/.env}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:?falta OIDC_CLIENT_ID en deploy/mac/.env}
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:?falta OIDC_CLIENT_SECRET en deploy/mac/.env}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    mem_limit: 512m
+
+  # Etiquetado con IA, notificaciones y rotación de sugerencias.
+  worker:
+    <<: *backend
+    command: ["arq", "app.workers.worker.WorkerSettings"]
+    mem_limit: 768m
+
+  # Rotar y quitar el fondo (rembg, con el modelo horneado en la imagen).
+  image-worker:
+    <<: *backend
+    command: ["arq", "app.workers.image_worker.ImageWorkerSettings"]
+    environment:
+      <<: *backend-env
+      OMP_NUM_THREADS: "1"
+    mem_limit: 1536m
+
+  frontend:
+    image: ghcr.io/diegolabruna/wardrowbe:frontend-sha-${WARDROWBE_SHA}
+    restart: unless-stopped
+    environment:
+      NEXTAUTH_URL: https://ropa.labruna.net
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET:?falta NEXTAUTH_SECRET en deploy/mac/.env}
+      BACKEND_URL: http://backend:8000
+      OIDC_ISSUER_URL: ${OIDC_ISSUER_URL:?falta OIDC_ISSUER_URL en deploy/mac/.env}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:?falta OIDC_CLIENT_ID en deploy/mac/.env}
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:?falta OIDC_CLIENT_SECRET en deploy/mac/.env}
+    depends_on:
+      - backend
+    mem_limit: 384m
+
+  # La única entrada: sale hacia Cloudflare, no publica ningún puerto en la Mac.
+  # Las rutas están en cloudflared.yml; el token sale de `cloudflared tunnel token`.
+  cloudflared:
+    image: cloudflare/cloudflared:2026.12.0
+    restart: unless-stopped
+    command: ["tunnel", "--no-autoupdate", "--config", "/etc/cloudflared/config.yml", "run"]
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?falta TUNNEL_TOKEN en deploy/mac/.env}
+    volumes:
+      - ./cloudflared.yml:/etc/cloudflared/config.yml:ro
+    depends_on:
+      - frontend
+      - backend
+    mem_limit: 128m
+
+volumes:
+  pgdata:
+  uploads:
