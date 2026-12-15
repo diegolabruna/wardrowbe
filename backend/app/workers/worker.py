@@ -9,6 +9,8 @@ from app.config import get_settings
 from app.logging_config import configure_logging
 from app.models.item import ClothingItem, ItemStatus
 from app.services.ai_service import AIService
+from app.services.image_service import ImageService
+from app.services.item_service import ItemService
 from app.workers.db import close_db, get_db_session, init_db
 from app.workers.notifications import (
     check_scheduled_notifications,
@@ -34,6 +36,31 @@ settings = get_settings()
 # checked in Redis at all, to avoid racing the normal
 # commit-status-then-enqueue-then-set-job-id sequence every enqueue site uses.
 NULL_START_GRACE_SECONDS = 60
+
+# retry_failed_tagging requeues an item this long after its last failure, at most this many per run.
+AUTO_RETRY_AFTER_SECONDS = 30 * 60
+AUTO_RETRY_BATCH = 50
+# Failures the provider gets over by itself: a timeout, an endpoint that could not be reached,
+# or a job lost to a worker restart. An HTTP error counts too when it is a rate limit or spent
+# quota (429) or a server error (5xx).
+_TRANSIENT_FAILURE_CODES = frozenset({"AI_TIMEOUT", "AI_UNREACHABLE", "ANALYSIS_TIMED_OUT"})
+
+
+def is_transient_failure(failure: dict | None) -> bool:
+    """Whether a tagging failure goes away by itself, so that running the job again can succeed.
+
+    Every other failure (a refused request, a key or model the provider rejects, a reply cut
+    short) repeats until a person changes something, so retrying it on a timer only adds load.
+    """
+    if not isinstance(failure, dict):
+        return False
+    code = failure.get("error_code")
+    if code in _TRANSIENT_FAILURE_CODES:
+        return True
+    if code != "AI_HTTP_ERROR":
+        return False
+    status = (failure.get("error_params") or {}).get("status")
+    return isinstance(status, int) and (status == 429 or status >= 500)
 
 
 def stale_processing_cutoff_seconds() -> int:
@@ -120,6 +147,61 @@ async def recover_stale_processing_items(ctx: dict) -> None:
         await db.close()
 
 
+async def retry_failed_tagging(ctx: dict) -> None:
+    """Requeue the tagging of items that failed for a reason the provider gets over by itself.
+
+    A job already retries a few times within a minute, which does not outlast a spent daily
+    quota or a provider outage; this tries again every hour with the same model until it works.
+    """
+    redis = ctx.get("redis")
+    if redis is None or not get_settings().effective_ai_vision_enabled:
+        return
+    cutoff = datetime.now(UTC) - timedelta(seconds=AUTO_RETRY_AFTER_SECONDS)
+    db = get_db_session(ctx)
+    try:
+        rows = await db.execute(
+            select(ClothingItem.id, ClothingItem.image_path, ClothingItem.ai_raw_response)
+            .where(ClothingItem.status == ItemStatus.error, ClothingItem.ai_failed_at < cutoff)
+            .order_by(ClothingItem.ai_failed_at)
+        )
+        image_paths = {
+            item_id: image_path
+            for item_id, image_path, failure in rows.all()
+            if is_transient_failure(failure)
+        }
+        if not image_paths:
+            return
+        item_service = ItemService(db)
+        # The same guarded claim as a person's retry, so an item they retried, archived or
+        # deleted since the query above is skipped rather than queued twice.
+        claimed, _ = await item_service.claim_error_items_for_retry(
+            list(image_paths)[:AUTO_RETRY_BATCH], AUTO_RETRY_AFTER_SECONDS
+        )
+        await db.commit()
+
+        image_service = ImageService()
+        queued = 0
+        for item_id, job_id in claimed.items():
+            try:
+                job = await redis.enqueue_job(
+                    "tag_item_image",
+                    str(item_id),
+                    str(image_service.get_image_path(image_paths[item_id])),
+                    _job_id=job_id,
+                    _queue_name=TAGGING_QUEUE,
+                )
+                if job is None:
+                    raise RuntimeError("enqueue_job returned None")
+                queued += 1
+            except Exception as e:
+                logger.error(f"Failed to requeue tagging for {item_id}: {e}")
+                await item_service.release_failed_claim(item_id, job_id)
+        await db.commit()
+        logger.info("Requeued tagging for %d items that failed transiently", queued)
+    finally:
+        await db.close()
+
+
 async def startup(ctx: dict) -> None:
     configure_logging(get_settings())
     logger.info("Worker starting up...")
@@ -155,6 +237,7 @@ class WorkerSettings:
         cron(check_wash_reminders, minute=15, hour={0, 6, 12, 18}),
         cron(update_learning_profiles, minute=30, hour=None),
         cron(recover_stale_processing_items, minute={0, 15, 30, 45}),
+        cron(retry_failed_tagging, minute=40),
     ]
 
     on_startup = startup
