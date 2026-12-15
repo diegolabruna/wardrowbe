@@ -1,3 +1,5 @@
 # Optional dependencies — install for extra features
 # Background removal (adds ~500MB for model weights)
 rembg[cpu]==2.0.88
+# refine_mask (rembg_child.py) cleans the mask with scipy.ndimage; rembg only pulls it in transitively.
+scipy==1.17.1

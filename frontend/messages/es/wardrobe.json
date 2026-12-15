@@ -296,7 +296,7 @@
       "splitPhoto": "Separar foto",
       "suggestOutfit": "Crear un outfit con esta prenda",
       "toggleFavorite": "Marcar o desmarcar como favorita",
-      "undoBackgroundRemoval": "Deshacer quitar fondo"
+      "undoBackgroundRemoval": "Restaurar foto original"
     },
     "type": "Tipo",
     "unrecognizedType": "La IA detectó “{value}”, que no es un tipo admitido. Elegí abajo el tipo más parecido; podés dejar “{value}” como subtipo.",
