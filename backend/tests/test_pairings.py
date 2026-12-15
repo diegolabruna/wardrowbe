@@ -20,6 +20,7 @@ from app.models.outfit import (
 from app.models.user import User
 from app.services.ai_service import AIResponseTruncatedError
 from app.services.pairing_service import AIGenerationError, PairingService
+from app.utils.locale import language_name
 from tests.identity_helpers import add_users_with_identities
 
 
@@ -508,3 +509,31 @@ class TestGeneratePairingsTruncatedAnswer:
             "AI_RESPONSE_EMPTY",
             {"max_tokens": 4096},
         )
+
+
+class TestGeneratePairingsLanguage:
+    @pytest.mark.asyncio
+    async def test_the_ai_writes_in_the_users_language(self, db_session: AsyncSession, test_user):
+        source = _make_item(test_user.id, "shirt")
+        others = [_make_item(test_user.id, t) for t in ("pants", "dress", "suit", "sneakers")]
+        db_session.add_all([source, *others])
+        await db_session.commit()
+        ai = MagicMock()
+        ai.generate_text = AsyncMock(return_value=MagicMock(content="[]", model="m", endpoint="e"))
+        service = PairingService(db_session)
+        test_user.preferences = None
+        test_user.locale = "es"
+
+        with (
+            patch("app.services.pairing_service.AIService", return_value=ai),
+            patch.object(
+                service, "_format_items_for_prompt", return_value=("source", "", 1, {1: source.id})
+            ),
+        ):
+            await service.generate_pairings(
+                user=test_user, source_item_id=source.id, num_pairings=1
+            )
+
+        prompt = ai.generate_text.call_args.args[0]
+        assert "<<LANGUAGE>>" not in prompt
+        assert f"styling_tip in {language_name('es')}" in prompt

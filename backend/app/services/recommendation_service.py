@@ -52,6 +52,7 @@ from app.utils.clothing import (
 )
 from app.utils.errors import Coded, CodedValueError
 from app.utils.garment_vocabulary import render_outfit_prompt
+from app.utils.locale import DEFAULT_LOCALE, language_name
 from app.utils.preference_defaults import (
     DEFAULT_LAYERING_PREFERENCE,
     DEFAULT_TEMPERATURE_SENSITIVITY,
@@ -104,6 +105,7 @@ def suggestion_context(
     time_of_day: TimeOfDay,
     preferences: UserPreference | None,
     body_measurements: dict | None,
+    locale: str = DEFAULT_LOCALE,
 ) -> dict:
     return {
         "temps": [weather.temperature, weather.feels_like, *(scoring_temp_range(weather) or ())],
@@ -115,6 +117,8 @@ def suggestion_context(
         "body_measurements": hashlib.sha256(
             json.dumps(body_measurements, sort_keys=True).encode()
         ).hexdigest(),
+        # The headline and highlights are written in the user's language.
+        "locale": locale,
     }
 
 
@@ -828,7 +832,11 @@ class RecommendationService:
         preferences = user.preferences
         hot_day = stays_above_hot_threshold(weather, preferences)
         context = suggestion_context(
-            weather, time_of_day, preferences, getattr(user, "body_measurements", None)
+            weather,
+            time_of_day,
+            preferences,
+            getattr(user, "body_measurements", None),
+            locale=user.locale,
         )
 
         ai_endpoints = None
@@ -973,7 +981,7 @@ class RecommendationService:
             body_measurements=getattr(user, "body_measurements", None),
         )
 
-        prompt = RECOMMENDATION_PROMPT.format(
+        prompt = RECOMMENDATION_PROMPT.replace("<<LANGUAGE>>", language_name(user.locale)).format(
             occasion=occasion,
             time_of_day=time_of_day,
             temperature=weather.temperature,

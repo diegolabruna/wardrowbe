@@ -22,6 +22,7 @@ from app.services.ai_service import AIResponseTruncatedError, AIService, require
 from app.utils.clothing import covered_regions, deduplicate_by_body_slot
 from app.utils.errors import Coded, CodedValueError
 from app.utils.garment_vocabulary import render_outfit_prompt
+from app.utils.locale import language_name
 from app.utils.prompts import load_prompt, picked_item_ids
 from app.utils.timezone import get_user_today
 
@@ -212,7 +213,7 @@ class PairingService:
         )
 
         # Build prompt
-        prompt = PAIRING_PROMPT_TEMPLATE.format(
+        prompt = PAIRING_PROMPT_TEMPLATE.replace("<<LANGUAGE>>", language_name(user.locale)).format(
             source_number=source_num,
             source_description=source_desc,
             items_text=items_text,

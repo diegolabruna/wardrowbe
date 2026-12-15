@@ -24,6 +24,7 @@ from app.services.recommendation_service import (
     suggestion_context,
 )
 from app.services.weather_service import WeatherData
+from app.utils.locale import language_name
 
 
 def _make_user(timezone: str = "UTC") -> User:
@@ -263,8 +264,10 @@ def _fit_prefs(updated_at=datetime(2026, 3, 8, 9, 0), **kwargs) -> UserPreferenc
 _FIT_PREFS = _fit_prefs()
 
 
-def _ctx(weather=None, time="morning", prefs=_FIT_PREFS, measurements=None) -> dict:
-    return suggestion_context(weather or _weather(), TimeOfDay(time), prefs, measurements)
+def _ctx(weather=None, time="morning", prefs=_FIT_PREFS, measurements=None, locale="en") -> dict:
+    return suggestion_context(
+        weather or _weather(), TimeOfDay(time), prefs, measurements, locale=locale
+    )
 
 
 @pytest.mark.parametrize(
@@ -296,6 +299,7 @@ def _ctx(weather=None, time="morning", prefs=_FIT_PREFS, measurements=None) -> d
         (_ctx(prefs=_fit_prefs(updated_at=datetime(2026, 3, 8, 8, 0))), _ctx(), False),
         (_ctx(measurements={"height": 170}), _ctx(measurements={"height": 170}), True),
         (_ctx(measurements={"height": 170}), _ctx(measurements={"height": 180}), False),
+        (_ctx(locale="en"), _ctx(locale="es"), False),
     ],
     ids=[
         "same",
@@ -316,6 +320,7 @@ def _ctx(weather=None, time="morning", prefs=_FIT_PREFS, measurements=None) -> d
         "preferences-edited",
         "same-measurements",
         "measurements-edited",
+        "language-changed",
     ],
 )
 def test_cached_suggestion_fits_only_the_context_it_was_made_for(cached, now, expected):
@@ -328,6 +333,9 @@ def test_a_cached_suggestion_without_context_does_not_fit():
     assert cached_suggestion_fits({}, _ctx(), _FIT_PREFS) is False
     older = {k: v for k, v in _ctx().items() if k != "body_measurements"}
     assert cached_suggestion_fits(older, _ctx(), _FIT_PREFS) is False
+    # Cached before suggestions followed the user's language: the text may be in English.
+    before_locale = {k: v for k, v in _ctx(locale="es").items() if k != "locale"}
+    assert cached_suggestion_fits(before_locale, _ctx(locale="es"), _FIT_PREFS) is False
 
 
 def test_fill_best_partial_prefers_an_option_the_fill_can_complete():
@@ -1083,6 +1091,15 @@ class TestHotDayLegwear:
         assert outfits == [{items[1].id, items[2].id, items[3].id}]
         assert self.reasonings == ["Cached"]
         self.ai.generate_text.assert_not_called()
+
+    @pytest.mark.asyncio
+    async def test_the_ai_writes_in_the_users_language(self, db_session, test_user):
+        test_user.locale = "es"
+        await self._hot_day_outfits(db_session, test_user, [[3, 2, 4], [2, 3, 4]])
+        prompt = self.ai.generate_text.call_args.args[0]
+        assert "<<LANGUAGE>>" not in prompt
+        assert f"styling_tip in {language_name('es')}" in prompt
+        assert [c["locale"] for c in self.pushed_contexts] == ["es"]
 
     @pytest.mark.asyncio
     async def test_cached_options_record_the_weather_they_were_made_for(

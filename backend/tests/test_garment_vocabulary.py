@@ -176,8 +176,11 @@ def test_types_for_role_is_derived_from_the_vocabulary():
 
 
 def test_outfit_prompt_template_tokens_are_all_rendered():
+    # <<LANGUAGE>> is the only one left: it is filled per user when the prompt is sent.
     for name in ("recommendation", "item_pairing"):
-        assert "<<" not in render_outfit_prompt(load_prompt(name))
+        rendered = render_outfit_prompt(load_prompt(name))
+        assert rendered.count("<<LANGUAGE>>") == 1
+        assert "<<" not in rendered.replace("<<LANGUAGE>>", "")
 
 
 def test_only_tops_are_layerable():
