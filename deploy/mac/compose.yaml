@@ -10,7 +10,7 @@ x-backend-env: &backend-env
   DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/wardrobe
   REDIS_URL: redis://redis:6379
   SECRET_KEY: ${SECRET_KEY:?falta SECRET_KEY en deploy/mac/.env}
-  AI_API_KEY: ${AI_API_KEY:?falta AI_API_KEY en deploy/mac/.env}
+  AI_API_KEY: ${OPENROUTER_API_KEY:?falta OPENROUTER_API_KEY en deploy/mac/.env}
   STORAGE_PATH: /data/uploads
   APP_URL: https://ropa.labruna.net
   # cloudflared le pasa al backend el X-Forwarded-For de Cloudflare, cuyo último elemento
@@ -18,10 +18,12 @@ x-backend-env: &backend-env
   TRUSTED_PROXY_COUNT: "1"
   LOG_LEVEL: INFO
   MAX_UPLOAD_SIZE_MB: "15"
-  AI_BASE_URL: https://generativelanguage.googleapis.com/v1beta/openai
-  AI_VISION_MODEL: gemini-3.1-flash-lite
-  AI_TEXT_MODEL: gemini-3.1-flash-lite
-  # Gemini 3 no deja apagar el razonamiento: "none" lo rechaza.
+  # IA por OpenRouter. GLM 5.3 Flash ganó la comparación del 2026-12-15 (10 fotos reales,
+  # 7 modelos): acertó todos los tipos y marcas, ~$0,0002 por prenda y ~3 s. Con la key de
+  # Gemini directa, Google cortaba con 429 por cuota.
+  AI_BASE_URL: https://openrouter.ai/api/v1
+  AI_VISION_MODEL: z-ai/glm-5.3-flash
+  AI_TEXT_MODEL: z-ai/glm-5.3-flash
   AI_REASONING_EFFORT: low
   AI_TIMEOUT: "120"
   AI_MAX_RETRIES: "3"
