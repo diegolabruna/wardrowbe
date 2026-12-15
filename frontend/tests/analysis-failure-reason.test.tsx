@@ -4,6 +4,7 @@ import { render, screen } from '@testing-library/react'
 import { NextIntlClientProvider } from 'next-intl'
 import { describe, expect, it, vi } from 'vitest'
 import { AnalysisFailureReason } from '@/components/analysis-failure-reason'
+import { SUPPORTED_LOCALES } from '@/lib/generated/locales'
 
 vi.unmock('next-intl')
 
@@ -37,8 +38,8 @@ function renderReason(locale: string, props: Parameters<typeof AnalysisFailureRe
 }
 
 describe('AnalysisFailureReason', () => {
-  it('covers all eight locales', () => {
-    expect(LOCALES).toHaveLength(8)
+  it('covers every supported locale', () => {
+    expect([...LOCALES].sort()).toEqual([...SUPPORTED_LOCALES].sort())
   })
 
   describe.each(LOCALES)('%s', (locale) => {
