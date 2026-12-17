@@ -6,12 +6,13 @@ from unittest.mock import AsyncMock, patch
 from uuid import uuid4
 
 import pytest
-from httpx import AsyncClient
+from httpx import AsyncClient, Response
 from PIL import Image
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
+from app.models.family import Family
 from app.models.item import ClothingItem, ItemStatus
 from app.models.user import User
 from app.services.ai_service import AIService, ClothingTags
@@ -26,6 +27,7 @@ from app.services.shopping_check_service import (
     default_verdict,
     parse_comparison,
 )
+from tests.friend_helpers import befriend, make_user
 
 NAVY_SWEATER = ClothingTags(
     type="sweater",
@@ -461,3 +463,194 @@ class TestShoppingCheckEndpoint:
         response = await _post(client, {})
 
         assert response.status_code in (401, 403)
+
+
+# --- Checking a present for family or a friend -------------------------------------------
+
+
+async def _post_for(client: AsyncClient, headers, recipient_id) -> Response:
+    return await client.post(
+        "/api/v1/shopping/check",
+        headers=headers,
+        files={"image": ("photo.jpg", _jpeg_bytes(), "image/jpeg")},
+        data={"for_user_id": str(recipient_id)},
+    )
+
+
+async def _family(db_session: AsyncSession, *users: User) -> Family:
+    family = Family(name="Casa", created_by=users[0].id, invite_code=uuid4().hex[:12].upper())
+    db_session.add(family)
+    await db_session.flush()
+    for user in users:
+        user.family_id = family.id
+    await db_session.commit()
+    return family
+
+
+GIFT_REPLY = json.dumps(
+    {
+        "matches": [{"n": 1, "similarity": 92, "reason": "Her navy Zara jumper"}],
+        "pairs_with": [2],
+        "verdict": "skip",
+        "summary": "Ya tiene algo que cumple la misma función.",
+    }
+)
+
+
+class TestShoppingForSomeoneElse:
+    @pytest.mark.asyncio
+    async def test_lists_family_first_then_friends_once_each(
+        self, client: AsyncClient, db_session: AsyncSession, test_user, auth_headers
+    ):
+        mama, _ = await make_user(db_session, "Mamá")
+        primo, primo_headers = await make_user(db_session, "Primo")
+        ana, ana_headers = await make_user(db_session, "Ana")
+        await _family(db_session, test_user, mama, primo)
+        await befriend(client, auth_headers, ana_headers)
+        await befriend(client, auth_headers, primo_headers)  # family and friend: listed as family
+
+        response = await client.get("/api/v1/shopping/recipients", headers=auth_headers)
+
+        assert response.status_code == 200
+        assert [(r["display_name"], r["relation"]) for r in response.json()] == [
+            ("Mamá", "family"),
+            ("Primo", "family"),
+            ("Ana", "friend"),
+        ]
+        assert str(test_user.id) not in {r["id"] for r in response.json()}
+
+    @pytest.mark.asyncio
+    async def test_a_friend_gets_the_verdict_and_never_the_garments(
+        self, client: AsyncClient, db_session: AsyncSession, test_user, auth_headers
+    ):
+        test_user.locale = "es"
+        ana, ana_headers = await make_user(db_session, "Ana", locale="en")
+        await befriend(client, ana_headers, auth_headers)
+        await _make_item(
+            db_session, ana, subtype="crew-neck", primary_color="navy", colors=["navy"], name="Zara"
+        )
+        await _make_item(db_session, ana, type="jeans", primary_color="blue", colors=["blue"])
+        await _make_item(db_session, test_user, primary_color="navy", colors=["navy"])
+
+        analyze_patch, compare_patch, _, compare = _ai(reply=GIFT_REPLY)
+        with analyze_patch, compare_patch:
+            response = await _post_for(client, auth_headers, ana.id)
+
+        assert response.status_code == 200, response.text
+        body = response.json()
+        assert body["recipient"] == {
+            "id": str(ana.id),
+            "display_name": "Ana",
+            "avatar_url": None,
+            "relation": "friend",
+        }
+        assert body["verdict"] == "skip"
+        assert body["summary"] == "Ya tiene algo que cumple la misma función."
+        assert body["matches"] == []
+        assert body["pairs_with"] == []
+        assert body["wardrobe_size"] is None
+        assert "Zara" not in response.text
+
+        # Ana's sweater was compared, not the shopper's, as a present, in the shopper's language,
+        # and the model was told to keep her garments out of what it writes.
+        system, content = (m["content"] for m in compare.await_args.args[0])
+        assert "present for Ana" in system
+        assert "NOT allowed to know what Ana owns" in system
+        assert "Spanish" in system
+        assert "<<" not in system
+        assert any("Zara" in p.get("text", "") for p in content)
+
+    @pytest.mark.asyncio
+    async def test_a_friend_with_an_empty_wardrobe_says_so(
+        self, client: AsyncClient, db_session: AsyncSession, auth_headers
+    ):
+        ana, ana_headers = await make_user(db_session, "Ana")
+        await befriend(client, auth_headers, ana_headers)
+
+        analyze_patch, compare_patch, _, compare = _ai()
+        with analyze_patch, compare_patch:
+            response = await _post_for(client, auth_headers, ana.id)
+
+        assert response.status_code == 200
+        assert response.json()["wardrobe_size"] == 0
+        compare.assert_not_awaited()
+
+    @pytest.mark.asyncio
+    async def test_family_sees_what_the_other_person_owns(
+        self, client: AsyncClient, db_session: AsyncSession, test_user, auth_headers
+    ):
+        mama, _ = await make_user(db_session, "Mamá")
+        await _family(db_session, test_user, mama)
+        twin = await _make_item(
+            db_session, mama, subtype="crew-neck", primary_color="navy", colors=["navy"]
+        )
+        jeans = await _make_item(
+            db_session, mama, type="jeans", primary_color="blue", colors=["blue"], wear_count=3
+        )
+        before = await _item_count(db_session, mama)
+
+        analyze_patch, compare_patch, _, compare = _ai(reply=GIFT_REPLY)
+        with analyze_patch, compare_patch:
+            response = await _post_for(client, auth_headers, mama.id)
+
+        assert response.status_code == 200, response.text
+        body = response.json()
+        assert body["recipient"]["relation"] == "family"
+        assert body["wardrobe_size"] == 2
+        [match] = body["matches"]
+        assert match["item"]["id"] == str(twin.id)
+        assert match["reason"] == "Her navy Zara jumper"
+        assert match["item"]["thumbnail_url"]
+        assert [item["id"] for item in body["pairs_with"]] == [str(jeans.id)]
+        assert await _item_count(db_session, mama) == before
+
+        system = compare.await_args.args[0][0]["content"]
+        assert "present for Mamá" in system
+        assert "NOT allowed" not in system
+
+    @pytest.mark.asyncio
+    async def test_strangers_and_former_friends_are_refused_before_any_ai_call(
+        self, client: AsyncClient, db_session: AsyncSession, test_user, auth_headers
+    ):
+        stranger, _ = await make_user(db_session, "Desconocido")
+        ana, ana_headers = await make_user(db_session, "Ana")
+        await befriend(client, auth_headers, ana_headers)
+        await client.delete(f"/api/v1/friends/{test_user.id}", headers=ana_headers)
+
+        analyze_patch, compare_patch, analyze, _ = _ai()
+        with analyze_patch, compare_patch:
+            responses = [
+                await _post_for(client, auth_headers, user_id)
+                for user_id in (stranger.id, ana.id, uuid4())
+            ]
+
+        assert [r.status_code for r in responses] == [404, 404, 404]
+        assert {r.json()["error_code"] for r in responses} == {"RECIPIENT_NOT_FOUND"}
+        analyze.assert_not_awaited()
+
+    @pytest.mark.asyncio
+    async def test_a_family_member_who_left_is_refused(
+        self, client: AsyncClient, db_session: AsyncSession, test_user, auth_headers
+    ):
+        mama, _ = await make_user(db_session, "Mamá")
+        await _family(db_session, test_user, mama)
+        mama.family_id = None
+        await db_session.commit()
+
+        analyze_patch, compare_patch, _, _ = _ai()
+        with analyze_patch, compare_patch:
+            response = await _post_for(client, auth_headers, mama.id)
+
+        assert response.status_code == 404
+
+    @pytest.mark.asyncio
+    async def test_your_own_id_is_a_normal_check(
+        self, client: AsyncClient, test_user, auth_headers
+    ):
+        analyze_patch, compare_patch, _, _ = _ai()
+        with analyze_patch, compare_patch:
+            response = await _post_for(client, auth_headers, test_user.id)
+
+        assert response.status_code == 200
+        assert response.json()["recipient"] is None
+        assert response.json()["wardrobe_size"] == 0

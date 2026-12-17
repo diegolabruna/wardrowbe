@@ -10,6 +10,10 @@ The photo is never stored. It goes through two vision calls:
 
 When the second call fails the check still answers from the attribute scores alone, flagged
 with visual_check=False, so a flaky model never leaves the shopper without an answer.
+
+The wardrobe can belong to someone else: a family member or a friend the shopper is buying a
+present for. Then the comparison judges the garment as a present for them, and for a friend it is
+told to keep their garments out of the summary, since the shopper only gets the verdict.
 """
 
 import asyncio
@@ -34,6 +38,14 @@ from app.utils.prompts import load_prompt
 logger = logging.getLogger(__name__)
 
 SHOPPING_PROMPT = load_prompt("shopping_check")
+GIFT_PROMPT = load_prompt("shopping_gift")
+# Added to the gift prompt when the shopper may not learn what the recipient owns.
+PRIVATE_WARDROBE_RULE = """5. The shopper is NOT allowed to know what <<RECIPIENT>> owns. Neither the summary nor any reason
+   may name, describe, count or list a garment they own: no types, colours, brands, patterns or
+   names of their garments. Explain the verdict only in general terms, for example that they
+   already have something that does the same job, that it suits or departs from their style, or
+   that it goes with much of what they wear."""
+MAX_RECIPIENT_NAME_LENGTH = 60
 
 # Owned items shown to the model as photos. Each one costs image tokens on every check.
 MAX_PHOTO_CANDIDATES = 6
@@ -72,6 +84,34 @@ WEIGHTS = {
 
 class NoGarmentDetectedError(Exception):
     """The vision model found nothing it could describe as a garment in the photo."""
+
+
+@dataclass(frozen=True)
+class GiftFor:
+    """The wardrobe being checked belongs to someone the shopper is buying for."""
+
+    name: str
+    # A friend's garments stay hidden from the shopper, so the summary must not describe them.
+    private_wardrobe: bool
+
+
+def prompt_name(name: str) -> str:
+    """A display name made safe to drop into the prompt: one short line, no markup."""
+    cleaned = re.sub(r"[\s<>{}\[\]\"`]+", " ", name).strip()[:MAX_RECIPIENT_NAME_LENGTH].strip()
+    return cleaned or "the recipient"
+
+
+def comparison_prompt(detected: ClothingTags, language: str, gift: GiftFor | None) -> str:
+    if gift is None:
+        template = SHOPPING_PROMPT
+    else:
+        rule = PRIVATE_WARDROBE_RULE if gift.private_wardrobe else ""
+        template = GIFT_PROMPT.replace("<<PRIVACY_RULE>>", rule).replace(
+            "<<RECIPIENT>>", prompt_name(gift.name)
+        )
+    return template.replace("<<NEW_DESCRIPTION>>", describe_tags(detected)).replace(
+        "<<LANGUAGE>>", language
+    )
 
 
 @dataclass
@@ -378,12 +418,24 @@ class ShoppingCheckService:
                 logger.warning(f"Shopping check skipped a photo for item {item.id}: {e}")
         return None
 
-    async def check(self, user: User, photo_base64: str) -> ShoppingCheckResult:
+    async def check(
+        self,
+        owner: User,
+        photo_base64: str,
+        *,
+        language: str | None = None,
+        gift: GiftFor | None = None,
+    ) -> ShoppingCheckResult:
+        """Check the photo against owner's wardrobe.
+
+        language is the one the shopper reads, the owner's when not given. gift is set when the
+        owner is someone else the shopper is buying for.
+        """
         detected = await self.ai.analyze_tags_base64(photo_base64)
         if not detected.has_content():
             raise NoGarmentDetectedError("No garment found in the photo")
 
-        wardrobe = await self._wardrobe(user)
+        wardrobe = await self._wardrobe(owner)
         scored = [ScoredItem(item, attribute_score(detected, item)) for item in wardrobe]
         scored.sort(key=lambda s: (s.attribute_score, s.item.wear_count or 0), reverse=True)
         shortlist = [s for s in scored if s.attribute_score >= MIN_ATTRIBUTE_SCORE][
@@ -418,7 +470,8 @@ class ShoppingCheckService:
         comparison: dict | None = None
         if photos or pairing_pool:
             try:
-                comparison = await self._compare(user, detected, photo_base64, photos, pairing_pool)
+                system = comparison_prompt(detected, language or language_name(owner.locale), gift)
+                comparison = await self._compare(system, photo_base64, photos, pairing_pool)
             except Exception as e:
                 logger.warning(f"Shopping check comparison failed, using attribute scores: {e}")
 
@@ -455,15 +508,11 @@ class ShoppingCheckService:
 
     async def _compare(
         self,
-        user: User,
-        detected: ClothingTags,
+        system: str,
         photo_base64: str,
         photos: list[tuple[ScoredItem, str]],
         pairing_pool: list[ClothingItem],
     ) -> dict:
-        system = SHOPPING_PROMPT.replace("<<NEW_DESCRIPTION>>", describe_tags(detected)).replace(
-            "<<LANGUAGE>>", language_name(user.locale)
-        )
         content: list[dict] = [{"type": "text", "text": "NEW (in the shop):"}]
         content.append(image_part(photo_base64))
         for n, (candidate, photo) in enumerate(photos, 1):
@@ -488,6 +537,7 @@ class ShoppingCheckService:
 
 
 __all__ = [
+    "GiftFor",
     "NoGarmentDetectedError",
     "ScoredItem",
     "ShoppingCheckResult",
@@ -495,6 +545,7 @@ __all__ = [
     "attribute_score",
     "color_similarity",
     "comparable",
+    "comparison_prompt",
     "default_verdict",
     "match_level",
     "parse_comparison",
