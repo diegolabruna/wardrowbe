@@ -1,0 +1,47 @@
+{
+  "accept": {
+    "alreadyFriends": "You and {name} are already friends.",
+    "button": "Accept",
+    "description": "On wardrowbe, friends can check presents for each other.",
+    "done": "You and {name} are now friends",
+    "goToFriends": "Go to friends",
+    "invalidTitle": "Friend invite",
+    "ownLink": "This is your own invite link. Send it to a friend so they can accept it.",
+    "title": "{name} invited you to be friends",
+    "whatItMeans": "{name} will be able to check whether a garment suits your wardrobe before buying it for you, and you can do the same with theirs. Neither of you sees the other's clothes, only a recommendation."
+  },
+  "cancelLink": "Delete link",
+  "copyLink": "Copy link",
+  "expires": "Works once, until {date}",
+  "invite": {
+    "create": "Create invite link",
+    "description": "Create a link and send it to your friend. It works for one person and lasts 7 days.",
+    "title": "Invite a friend"
+  },
+  "list": {
+    "description": "You can check presents for them in Shopping check.",
+    "empty": "No friends here yet. Send someone an invite link.",
+    "shopForThem": "Check a present",
+    "title": "Your friends"
+  },
+  "privacy": "A friend can check whether a garment suits your wardrobe before buying it for you, and gets only a recommendation: they never see your clothes. The same goes for you with theirs.",
+  "remove": "Remove {name}",
+  "removeConfirm": {
+    "description": "Neither of you will be able to check presents against the other's wardrobe any more. You can become friends again with a new link.",
+    "title": "Remove {name} from your friends?"
+  },
+  "shareLink": "Share link",
+  "shareText": "Accept this link so we can check presents against each other's wardrobe without seeing it.",
+  "shareTitle": "Let's be friends on wardrowbe",
+  "since": "Friends since {date}",
+  "subtitle": "The people outside your family you buy presents for.",
+  "title": "Friends",
+  "toasts": {
+    "cancelFailed": "Could not delete the link",
+    "copyFailed": "Could not copy the link",
+    "linkCreated": "Invite link ready: copy it or share it",
+    "linkFailed": "Could not create the link",
+    "removeFailed": "Could not remove this friend",
+    "removed": "{name} is no longer your friend"
+  }
+}

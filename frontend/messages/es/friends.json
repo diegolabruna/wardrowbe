@@ -1,0 +1,47 @@
+{
+  "accept": {
+    "alreadyFriends": "Vos y {name} ya son amigos.",
+    "button": "Aceptar",
+    "description": "En wardrowbe, los amigos pueden chequear regalos el uno para el otro.",
+    "done": "Ahora vos y {name} son amigos",
+    "goToFriends": "Ir a amigos",
+    "invalidTitle": "Invitación de amistad",
+    "ownLink": "Este es tu propio link de invitación. Mandáselo a un amigo para que lo acepte.",
+    "title": "{name} te invitó a ser amigos",
+    "whatItMeans": "{name} va a poder chequear si una prenda va con tu ropero antes de comprártela, y vos lo mismo con el suyo. Ninguno ve la ropa del otro, solo una recomendación."
+  },
+  "cancelLink": "Borrar link",
+  "copyLink": "Copiar link",
+  "expires": "Sirve una vez, hasta el {date}",
+  "invite": {
+    "create": "Crear link de invitación",
+    "description": "Creá un link y mandáselo a tu amigo. Sirve para una sola persona y dura 7 días.",
+    "title": "Invitar a un amigo"
+  },
+  "list": {
+    "description": "Podés chequear regalos para ellos en Chequeo de compras.",
+    "empty": "Todavía no tenés amigos acá. Mandale un link de invitación a alguien.",
+    "shopForThem": "Chequear un regalo",
+    "title": "Tus amigos"
+  },
+  "privacy": "Un amigo puede chequear si una prenda va con tu ropero antes de comprártela, y solo recibe una recomendación: nunca ve tu ropa. Lo mismo vos con la suya.",
+  "remove": "Quitar a {name}",
+  "removeConfirm": {
+    "description": "Ninguno de los dos va a poder chequear regalos con el ropero del otro. Pueden volver a ser amigos con un link nuevo.",
+    "title": "¿Quitar a {name} de tus amigos?"
+  },
+  "shareLink": "Compartir link",
+  "shareText": "Aceptá este link y vamos a poder chequear regalos con el ropero del otro, sin verlo.",
+  "shareTitle": "Seamos amigos en wardrowbe",
+  "since": "Amigos desde el {date}",
+  "subtitle": "La gente fuera de tu familia a la que le comprás regalos.",
+  "title": "Amigos",
+  "toasts": {
+    "cancelFailed": "No se pudo borrar el link",
+    "copyFailed": "No se pudo copiar el link",
+    "linkCreated": "Link de invitación listo: copialo o compartilo",
+    "linkFailed": "No se pudo crear el link",
+    "removeFailed": "No se pudo quitar a este amigo",
+    "removed": "{name} ya no es tu amigo"
+  }
+}

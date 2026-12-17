@@ -10,6 +10,25 @@
   "detected": "감지됨: {description}",
   "emptyWardrobe": "옷장이 비어 있어서 아직 비교할 옷이 없어요.",
   "failed": "확인하지 못했어요. 다시 시도해 주세요.",
+  "forMe": "나",
+  "forWhom": "누구를 위한 건가요?",
+  "gift": {
+    "checking": "{name}님의 옷장과 비교하는 중…",
+    "emptyWardrobe": "{name}님이 아직 옷을 추가하지 않아서 비교할 옷이 없어요.",
+    "familyHint": "가족이라서 {name}님이 이미 가지고 있는 비슷한 옷을 볼 수 있어요.",
+    "for": "{name}님을 위한 선물",
+    "friendHint": "{name}님의 옷을 보지 않고도 살지 말지 알 수 있어요.",
+    "friendPrivate": "추천은 {name}님의 옷장을 바탕으로 하지만, 옷은 공개되지 않아요.",
+    "invite": "다른 사람에게 선물하나요? 친구를 초대하세요",
+    "matchesTitle": "{name}님이 이미 가지고 있는 옷",
+    "noMatches": "{name}님에게는 비슷한 옷이 없어요.",
+    "pairsTitle": "잘 어울리는 {name}님의 옷"
+  },
+  "giftVerdict": {
+    "buy": "좋은 선물이에요",
+    "consider": "한 번 더 생각해 보세요",
+    "skip": "안 사는 게 나아요"
+  },
   "goToWardrobe": "옷 추가하기",
   "hint": "사진은 이번 확인에만 쓰이고 저장되지 않아요.",
   "level": {
@@ -23,6 +42,10 @@
   "pairsTitle": "잘 어울리는 옷",
   "percent": "{value}%",
   "photoAlt": "매장에 있는 옷 사진",
+  "relation": {
+    "family": "가족",
+    "friend": "친구"
+  },
   "similarityLabel": "유사도",
   "subtitle": "매장에서 옷 사진을 찍어 비슷한 옷을 이미 가지고 있는지 확인하세요.",
   "tagsOnly": "태그로만 비교했어요. 이번에는 AI가 사진을 보지 못했으니 참고용으로 봐 주세요.",

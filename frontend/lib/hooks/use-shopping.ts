@@ -1,6 +1,8 @@
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
-import { API_BASE_PATH, apiErrorFromBody, getAccessToken, networkErrorNow } from '@/lib/api';
+import { API_BASE_PATH, api, apiErrorFromBody, getAccessToken, networkErrorNow } from '@/lib/api';
+import { useSetTokenIfAvailable } from '@/lib/hooks/use-session-token';
+import { queryKeys } from '@/lib/hooks/query-keys';
 
 export type ShoppingVerdict = 'skip' | 'consider' | 'buy';
 export type ShoppingMatchLevel = 'same' | 'similar' | 'different';
@@ -37,14 +39,34 @@ export interface DetectedGarment {
   season: string[];
 }
 
+export type RecipientRelation = 'family' | 'friend';
+
+/** Someone the shopper can check a present for. */
+export interface ShoppingRecipient {
+  id: string;
+  display_name: string;
+  avatar_url: string | null;
+  relation: RecipientRelation;
+}
+
 export interface ShoppingCheckResult {
   detected: DetectedGarment;
+  /** Empty for a friend: their garments stay hidden. */
   matches: ShoppingMatch[];
   pairs_with: OwnedItemRef[];
   verdict: ShoppingVerdict;
   summary: string | null;
   visual_check: boolean;
-  wardrobe_size: number;
+  /** null for a friend whose wardrobe has garments; 0 when there was nothing to compare with. */
+  wardrobe_size: number | null;
+  /** Whose wardrobe was checked; null for your own. */
+  recipient: ShoppingRecipient | null;
+}
+
+export interface ShoppingCheckInput {
+  photo: File;
+  /** Check a present for this family member or friend; omitted for yourself. */
+  forUserId?: string | null;
 }
 
 // Phone photos are 3-8 MB; the server shrinks them to 512 px for the model anyway, so sending
@@ -75,16 +97,29 @@ export async function shrinkPhoto(file: File): Promise<File> {
   }
 }
 
-/** Compares a photo taken in a shop with the wardrobe. The server stores nothing. */
+/** Family members, then friends, the shopper can check a present for. */
+export function useShoppingRecipients() {
+  const { status } = useSession();
+  useSetTokenIfAvailable();
+
+  return useQuery({
+    queryKey: queryKeys.shoppingRecipients,
+    queryFn: () => api.get<ShoppingRecipient[]>('/shopping/recipients'),
+    enabled: status !== 'loading',
+  });
+}
+
+/** Compares a photo taken in a shop with a wardrobe. The server stores nothing. */
 export function useShoppingCheck() {
   const { data: session } = useSession();
 
   return useMutation({
     meta: { toastsOwnErrors: true },
-    mutationFn: async (photo: File): Promise<ShoppingCheckResult> => {
+    mutationFn: async ({ photo, forUserId }: ShoppingCheckInput): Promise<ShoppingCheckResult> => {
       const upload = await shrinkPhoto(photo);
       const formData = new FormData();
       formData.append('image', upload, upload.name || 'shop-photo.jpg');
+      if (forUserId) formData.append('for_user_id', forUserId);
 
       const token = session?.accessToken || getAccessToken();
       let response: Response;

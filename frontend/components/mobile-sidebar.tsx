@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { X, Home, Shirt, Sparkles, Layers, LayoutGrid, History, BarChart3, Brain, Settings, Users, Bell, HeartHandshake, ShoppingBag } from 'lucide-react';
+import { X, Contact, Home, Shirt, Sparkles, Layers, LayoutGrid, History, BarChart3, Brain, Settings, Users, Bell, HeartHandshake, ShoppingBag } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { isAiRoute } from '@/lib/ai-routes';
 import { useAiUiEnabled } from '@/lib/hooks/use-features';
@@ -34,6 +34,7 @@ export function MobileSidebar({ open, onClose }: MobileSidebarProps) {
 
   const secondaryNavigation = [
     { name: t('family'), href: '/dashboard/family', icon: Users },
+    { name: t('friends'), href: '/dashboard/friends', icon: Contact },
     { name: t('notifications'), href: '/dashboard/notifications', icon: Bell },
     { name: t('settings'), href: '/dashboard/settings', icon: Settings },
   ];

@@ -34,6 +34,7 @@ export const NAMESPACES = [
   'history',
   'settings',
   'family',
+  'friends',
   'notifications',
   'analytics',
   'learning',

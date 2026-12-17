@@ -1,12 +1,18 @@
 'use client';
 
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useMutation, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 import { api, ApiError } from '@/lib/api';
 import { useSetTokenIfAvailable, applySessionToken } from '@/lib/hooks/use-session-token';
 import { useUserProfile } from '@/lib/hooks/use-user';
 import { Family, FamilyCreateResponse, JoinFamilyResponse, FamilyMember } from '@/lib/types';
 import { queryKeys } from '@/lib/hooks/query-keys';
+
+function invalidateFamily(queryClient: QueryClient) {
+  queryClient.invalidateQueries({ queryKey: queryKeys.family });
+  // Who you can check presents for follows family membership.
+  queryClient.invalidateQueries({ queryKey: queryKeys.shoppingRecipients });
+}
 
 export function useFamily() {
   const { status } = useSession();
@@ -44,7 +50,7 @@ export function useCreateFamily() {
       return api.post<FamilyCreateResponse>('/families', { name });
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.family });
+      invalidateFamily(queryClient);
     },
   });
 }
@@ -59,7 +65,7 @@ export function useUpdateFamily() {
       return api.patch<Family>('/families/me', { name });
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.family });
+      invalidateFamily(queryClient);
     },
   });
 }
@@ -74,7 +80,7 @@ export function useJoinFamily() {
       return api.post<JoinFamilyResponse>('/families/join', { invite_code: inviteCode });
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.family });
+      invalidateFamily(queryClient);
     },
   });
 }
@@ -89,7 +95,7 @@ export function useJoinFamilyByToken() {
       return api.post<JoinFamilyResponse>('/families/join-by-token', { token });
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.family });
+      invalidateFamily(queryClient);
     },
   });
 }
@@ -104,7 +110,7 @@ export function useLeaveFamily() {
       return api.post<{ message: string }>('/families/me/leave');
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.family });
+      invalidateFamily(queryClient);
     },
   });
 }
@@ -119,7 +125,7 @@ export function useRegenerateInviteCode() {
       return api.post<{ invite_code: string }>('/families/me/regenerate-code');
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.family });
+      invalidateFamily(queryClient);
     },
   });
 }
@@ -137,7 +143,7 @@ export function useInviteMember() {
       );
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.family });
+      invalidateFamily(queryClient);
     },
   });
 }
@@ -152,7 +158,7 @@ export function useCancelInvite() {
       return api.delete(`/families/me/invites/${inviteId}`);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.family });
+      invalidateFamily(queryClient);
     },
   });
 }
@@ -167,7 +173,7 @@ export function useUpdateMemberRole() {
       return api.patch<FamilyMember>(`/families/me/members/${memberId}`, { role });
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.family });
+      invalidateFamily(queryClient);
     },
   });
 }
@@ -182,7 +188,7 @@ export function useRemoveMember() {
       return api.delete(`/families/me/members/${memberId}`);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.family });
+      invalidateFamily(queryClient);
     },
   });
 }

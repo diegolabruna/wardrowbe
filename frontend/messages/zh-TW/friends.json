@@ -1,0 +1,47 @@
+{
+  "accept": {
+    "alreadyFriends": "你和 {name} 已經是好友了。",
+    "button": "接受",
+    "description": "在 wardrowbe 上，好友之間可以互相檢查要送的禮物。",
+    "done": "你和 {name} 已成為好友",
+    "goToFriends": "前往好友",
+    "invalidTitle": "好友邀請",
+    "ownLink": "這是你自己的邀請連結。把它傳給好友，讓對方接受。",
+    "title": "{name} 邀請你成為好友",
+    "whatItMeans": "{name} 在買衣服送你之前，可以先檢查它是否適合你的衣櫥，你也可以對對方的衣櫥這麼做。你們都看不到對方的衣物，只會得到一個建議。"
+  },
+  "cancelLink": "刪除連結",
+  "copyLink": "複製連結",
+  "expires": "僅能使用一次，有效期限至 {date}",
+  "invite": {
+    "create": "建立邀請連結",
+    "description": "建立連結並傳給你的好友。僅限一人使用，有效期 7 天。",
+    "title": "邀請好友"
+  },
+  "list": {
+    "description": "你可以在購物檢查中為他們檢查禮物。",
+    "empty": "這裡還沒有好友。傳一個邀請連結給別人吧。",
+    "shopForThem": "檢查禮物",
+    "title": "你的好友"
+  },
+  "privacy": "好友在買衣服送你之前，可以先檢查它是否適合你的衣櫥，但只會得到一個建議，永遠看不到你的衣物。你對對方的衣櫥也是一樣。",
+  "remove": "移除 {name}",
+  "removeConfirm": {
+    "description": "你們將無法再用對方的衣櫥檢查禮物。之後可以透過新連結再次成為好友。",
+    "title": "要將 {name} 從好友中移除嗎？"
+  },
+  "shareLink": "分享連結",
+  "shareText": "接受這個連結，我們就能用對方的衣櫥檢查禮物，而且看不到對方的衣物。",
+  "shareTitle": "在 wardrowbe 上加個好友吧",
+  "since": "{date} 成為好友",
+  "subtitle": "家庭以外、你會送禮物的人。",
+  "title": "好友",
+  "toasts": {
+    "cancelFailed": "無法刪除連結",
+    "copyFailed": "無法複製連結",
+    "linkCreated": "邀請連結已建立，可複製或分享",
+    "linkFailed": "無法建立連結",
+    "removeFailed": "無法移除這位好友",
+    "removed": "{name} 已不再是你的好友"
+  }
+}

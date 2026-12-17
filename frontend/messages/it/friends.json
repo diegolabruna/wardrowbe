@@ -1,0 +1,47 @@
+{
+  "accept": {
+    "alreadyFriends": "Tu e {name} siete già amici.",
+    "button": "Accetta",
+    "description": "Su wardrowbe gli amici possono controllare i regali l'uno per l'altro.",
+    "done": "Ora tu e {name} siete amici",
+    "goToFriends": "Vai agli amici",
+    "invalidTitle": "Invito di amicizia",
+    "ownLink": "Questo è il tuo link di invito. Invialo a un amico perché possa accettarlo.",
+    "title": "{name} ti invita a diventare amici",
+    "whatItMeans": "{name} potrà controllare se un capo sta bene con il tuo guardaroba prima di regalartelo, e tu potrai fare lo stesso con il suo. Nessuno dei due vede i vestiti dell'altro, solo un consiglio."
+  },
+  "cancelLink": "Elimina link",
+  "copyLink": "Copia link",
+  "expires": "Valido una sola volta, fino al {date}",
+  "invite": {
+    "create": "Crea link di invito",
+    "description": "Crea un link e invialo a un amico. Vale per una sola persona e dura 7 giorni.",
+    "title": "Invita un amico"
+  },
+  "list": {
+    "description": "Puoi controllare i regali per loro in Controllo acquisti.",
+    "empty": "Ancora nessun amico qui. Invia un link di invito a qualcuno.",
+    "shopForThem": "Controlla un regalo",
+    "title": "I tuoi amici"
+  },
+  "privacy": "Un amico può controllare se un capo sta bene con il tuo guardaroba prima di regalartelo, e riceve solo un consiglio: non vede mai i tuoi vestiti. Lo stesso vale per te con i suoi.",
+  "remove": "Rimuovi {name}",
+  "removeConfirm": {
+    "description": "Nessuno dei due potrà più controllare i regali con il guardaroba dell'altro. Potrete tornare amici con un nuovo link.",
+    "title": "Rimuovere {name} dai tuoi amici?"
+  },
+  "shareLink": "Condividi link",
+  "shareText": "Accetta questo link così potremo controllare i regali con il guardaroba dell'altro, senza vederlo.",
+  "shareTitle": "Diventiamo amici su wardrowbe",
+  "since": "Amici dal {date}",
+  "subtitle": "Le persone fuori dalla tua famiglia a cui fai regali.",
+  "title": "Amici",
+  "toasts": {
+    "cancelFailed": "Impossibile eliminare il link",
+    "copyFailed": "Impossibile copiare il link",
+    "linkCreated": "Link di invito pronto: copialo o condividilo",
+    "linkFailed": "Impossibile creare il link",
+    "removeFailed": "Impossibile rimuovere questo amico",
+    "removed": "{name} non è più tra i tuoi amici"
+  }
+}

@@ -27,6 +27,10 @@ export const queryKeys = {
   weather: ['weather'] as const,
   preferences: ['preferences'] as const,
   family: ['family'] as const,
+  friends: ['friends'] as const,
+  friendInvites: ['friend-invites'] as const,
+  friendInvitePreview: (token: string) => ['friend-invite-preview', token] as const,
+  shoppingRecipients: ['shopping-recipients'] as const,
 
   items: {
     all: ITEMS,

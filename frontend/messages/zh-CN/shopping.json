@@ -10,6 +10,25 @@
   "detected": "识别结果：{description}",
   "emptyWardrobe": "衣橱是空的，暂时没有可比较的衣物。",
   "failed": "检查失败，请重试。",
+  "forMe": "我自己",
+  "forWhom": "给谁买？",
+  "gift": {
+    "checking": "正在与 {name} 的衣橱比对…",
+    "emptyWardrobe": "{name} 还没有添加衣物，暂时没有可比较的。",
+    "familyHint": "作为家人，你可以看到 {name} 已有的类似衣物。",
+    "for": "送给 {name} 的礼物",
+    "friendHint": "无需查看 {name} 的衣物，就能知道该不该买。",
+    "friendPrivate": "建议基于 {name} 的衣橱，但 TA 的衣物不会公开。",
+    "invite": "给别人买？邀请你的好友",
+    "matchesTitle": "{name} 已拥有的",
+    "noMatches": "{name} 没有类似的衣物。",
+    "pairsTitle": "适合搭配 {name} 的这些衣物"
+  },
+  "giftVerdict": {
+    "buy": "适合送",
+    "consider": "再想想",
+    "skip": "最好别买"
+  },
   "goToWardrobe": "添加衣物",
   "hint": "照片仅用于本次检查，不会保存。",
   "level": {
@@ -23,6 +42,10 @@
   "pairsTitle": "适合搭配",
   "percent": "{value}%",
   "photoAlt": "店里衣物的照片",
+  "relation": {
+    "family": "家人",
+    "friend": "好友"
+  },
   "similarityLabel": "相似度",
   "subtitle": "在店里拍下衣物，看看你是否已经有类似的。",
   "tagsOnly": "仅按标签比较：这次 AI 没能查看照片，结果仅供参考。",

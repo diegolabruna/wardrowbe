@@ -10,6 +10,25 @@
   "detected": "Erkannt: {description}",
   "emptyWardrobe": "Deine Garderobe ist leer, es gibt noch nichts zum Vergleichen.",
   "failed": "Die Prüfung hat nicht geklappt. Bitte versuche es erneut.",
+  "forMe": "Für mich",
+  "forWhom": "Für wen ist es?",
+  "gift": {
+    "checking": "Abgleich mit der Garderobe von {name}…",
+    "emptyWardrobe": "{name} hat noch keine Kleidung hinzugefügt, es gibt also nichts zum Vergleichen.",
+    "familyHint": "Als Familie siehst du, was {name} schon Ähnliches hat.",
+    "for": "Geschenk für {name}",
+    "friendHint": "Du erfährst, ob sich der Kauf lohnt, ohne die Kleidung von {name} zu sehen.",
+    "friendPrivate": "Die Empfehlung basiert auf der Garderobe von {name}, die Kleidung selbst bleibt privat.",
+    "invite": "Du kaufst für jemand anderen? Lade deine Freunde ein",
+    "matchesTitle": "Was {name} schon hat",
+    "noMatches": "{name} hat nichts Ähnliches.",
+    "pairsTitle": "Passt gut zu diesen Teilen von {name}"
+  },
+  "giftVerdict": {
+    "buy": "Gutes Geschenk",
+    "consider": "Überleg es dir",
+    "skip": "Lieber nicht"
+  },
   "goToWardrobe": "Kleidung hinzufügen",
   "hint": "Das Foto wird nur für diese Prüfung verwendet und nicht gespeichert.",
   "level": {
@@ -23,6 +42,10 @@
   "pairsTitle": "Passt gut zu",
   "percent": "{value} %",
   "photoAlt": "Foto des Kleidungsstücks im Geschäft",
+  "relation": {
+    "family": "Familie",
+    "friend": "befreundet"
+  },
   "similarityLabel": "Ähnlichkeit",
   "subtitle": "Fotografiere ein Kleidungsstück im Geschäft und sieh, ob du schon etwas Ähnliches hast.",
   "tagsOnly": "Nur anhand der Tags verglichen: Die KI konnte die Fotos diesmal nicht ansehen, also nur als grobe Orientierung.",

@@ -14,6 +14,7 @@ import {
   Settings,
   Users,
   Bell,
+  Contact,
   HeartHandshake,
   ShoppingBag,
 } from 'lucide-react';
@@ -42,6 +43,7 @@ export function Sidebar() {
 
   const secondaryNavigation = [
     { name: t('family'), href: '/dashboard/family', icon: Users },
+    { name: t('friends'), href: '/dashboard/friends', icon: Contact },
     { name: t('notifications'), href: '/dashboard/notifications', icon: Bell },
     { name: t('settings'), href: '/dashboard/settings', icon: Settings },
   ];

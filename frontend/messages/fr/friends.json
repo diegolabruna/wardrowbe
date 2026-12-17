@@ -1,0 +1,47 @@
+{
+  "accept": {
+    "alreadyFriends": "Vous et {name} êtes déjà amis.",
+    "button": "Accepter",
+    "description": "Sur wardrowbe, entre amis, chacun peut vérifier un cadeau avant de l'offrir à l'autre.",
+    "done": "Vous et {name} êtes maintenant amis",
+    "goToFriends": "Voir mes amis",
+    "invalidTitle": "Invitation d'ami",
+    "ownLink": "C'est votre propre lien d'invitation. Envoyez-le à un ami pour qu'il l'accepte.",
+    "title": "{name} vous invite à devenir amis",
+    "whatItMeans": "{name} pourra vérifier si un vêtement va avec votre garde-robe avant de vous l'offrir, et vous pourrez faire de même avec la sienne. Aucun de vous deux ne voit les vêtements de l'autre, seulement une recommandation."
+  },
+  "cancelLink": "Supprimer le lien",
+  "copyLink": "Copier le lien",
+  "expires": "Utilisable une fois, jusqu'au {date}",
+  "invite": {
+    "create": "Créer un lien d'invitation",
+    "description": "Créez un lien et envoyez-le à un ami. Il ne sert qu'à une seule personne et reste valable 7 jours.",
+    "title": "Inviter un ami"
+  },
+  "list": {
+    "description": "Vous pouvez vérifier des cadeaux pour eux dans Vérif shopping.",
+    "empty": "Pas encore d'amis ici. Envoyez un lien d'invitation à quelqu'un.",
+    "shopForThem": "Vérifier un cadeau",
+    "title": "Vos amis"
+  },
+  "privacy": "Un ami peut vérifier si un vêtement va avec votre garde-robe avant de vous l'offrir, et ne reçoit qu'une recommandation : il ne voit jamais vos vêtements. C'est pareil pour vous avec les siens.",
+  "remove": "Retirer {name}",
+  "removeConfirm": {
+    "description": "Aucun de vous deux ne pourra plus vérifier de cadeaux avec la garde-robe de l'autre. Vous pourrez redevenir amis avec un nouveau lien.",
+    "title": "Retirer {name} de vos amis ?"
+  },
+  "shareLink": "Partager le lien",
+  "shareText": "Accepte ce lien : on pourra vérifier des cadeaux avec la garde-robe de l'autre, sans la voir.",
+  "shareTitle": "Devenons amis sur wardrowbe",
+  "since": "Amis depuis le {date}",
+  "subtitle": "Les personnes hors de votre famille à qui vous offrez des cadeaux.",
+  "title": "Amis",
+  "toasts": {
+    "cancelFailed": "Impossible de supprimer le lien",
+    "copyFailed": "Impossible de copier le lien",
+    "linkCreated": "Lien d'invitation prêt : copiez-le ou partagez-le",
+    "linkFailed": "Impossible de créer le lien",
+    "removeFailed": "Impossible de retirer cet ami",
+    "removed": "{name} ne fait plus partie de vos amis"
+  }
+}

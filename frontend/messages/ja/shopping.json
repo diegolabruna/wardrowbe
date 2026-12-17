@@ -10,6 +10,25 @@
   "detected": "検出：{description}",
   "emptyWardrobe": "ワードローブが空なので、まだ比較できるものがありません。",
   "failed": "チェックに失敗しました。もう一度お試しください。",
+  "forMe": "自分",
+  "forWhom": "誰に買いますか？",
+  "gift": {
+    "checking": "{name}さんのワードローブと比較中…",
+    "emptyWardrobe": "{name}さんはまだ服を追加していないので、比較できるものがありません。",
+    "familyHint": "ファミリーなので、{name}さんがすでに持っている似たアイテムも見られます。",
+    "for": "{name}さんへのプレゼント",
+    "friendHint": "{name}さんの服を見ずに、買うべきかどうかがわかります。",
+    "friendPrivate": "おすすめは{name}さんのワードローブをもとにしていますが、服は非公開のままです。",
+    "invite": "ほかの人に買いますか？友だちを招待しましょう",
+    "matchesTitle": "{name}さんがすでに持っているもの",
+    "noMatches": "{name}さんは似たものを持っていません。",
+    "pairsTitle": "相性のいい{name}さんのアイテム"
+  },
+  "giftVerdict": {
+    "buy": "いいプレゼント",
+    "consider": "よく考えて",
+    "skip": "やめておこう"
+  },
   "goToWardrobe": "服を追加する",
   "hint": "写真はこのチェックにのみ使われ、保存されません。",
   "level": {
@@ -23,6 +42,10 @@
   "pairsTitle": "相性のいいアイテム",
   "percent": "{value}%",
   "photoAlt": "店頭の服の写真",
+  "relation": {
+    "family": "ファミリー",
+    "friend": "友だち"
+  },
   "similarityLabel": "類似度",
   "subtitle": "お店で服を撮影して、似たものをすでに持っていないか確認しましょう。",
   "tagsOnly": "タグのみで比較しました。今回はAIが写真を確認できなかったため、目安としてご覧ください。",

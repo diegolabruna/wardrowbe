@@ -10,6 +10,25 @@
   "detected": "Detected: {description}",
   "emptyWardrobe": "Your wardrobe is empty, so there is nothing to compare with yet.",
   "failed": "The check didn't work. Please try again.",
+  "forMe": "Me",
+  "forWhom": "Who is it for?",
+  "gift": {
+    "checking": "Comparing with {name}'s wardrobe…",
+    "emptyWardrobe": "{name} has not added any clothes yet, so there is nothing to compare with.",
+    "familyHint": "As family, you'll see what {name} already has that is like it.",
+    "for": "Present for {name}",
+    "friendHint": "You'll find out whether to buy it, without seeing {name}'s clothes.",
+    "friendPrivate": "The recommendation is based on {name}'s wardrobe, but their clothes stay private.",
+    "invite": "Buying for someone else? Invite your friends",
+    "matchesTitle": "What {name} already has",
+    "noMatches": "{name} has nothing like it.",
+    "pairsTitle": "Goes well with these of {name}'s"
+  },
+  "giftVerdict": {
+    "buy": "Good present",
+    "consider": "Think it over",
+    "skip": "Better not"
+  },
   "goToWardrobe": "Add your clothes",
   "hint": "The photo is only used for this check and is not saved.",
   "level": {
@@ -23,6 +42,10 @@
   "pairsTitle": "Goes well with",
   "percent": "{value}%",
   "photoAlt": "Photo of the garment in the shop",
+  "relation": {
+    "family": "family",
+    "friend": "friend"
+  },
   "similarityLabel": "Similarity",
   "subtitle": "Take a photo of a garment in a shop to see if you already own something like it.",
   "tagsOnly": "Compared by tags only: the AI couldn't look at the photos this time, so treat this as a rough guide.",

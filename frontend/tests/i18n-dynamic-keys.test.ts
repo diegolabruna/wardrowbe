@@ -49,6 +49,7 @@ const STYLE_VALUES = ['bold', 'casual', 'formal', 'minimalist', 'sporty'] as con
 const WEATHER_CONDITIONS = ['clear', 'cloudy', 'rain', 'snow'] as const;
 const SHOPPING_VERDICTS = ['skip', 'consider', 'buy'] as const;
 const SHOPPING_LEVELS = ['same', 'similar', 'different'] as const;
+const SHOPPING_RELATIONS = ['family', 'friend'] as const;
 
 const DYNAMIC_KEYS: Array<[string, readonly string[]]> = [
   ['constants.types', CLOTHING_TYPES.map((t) => t.value)],
@@ -64,6 +65,8 @@ const DYNAMIC_KEYS: Array<[string, readonly string[]]> = [
   ['settings.body.fields', BODY_FIELDS],
   ['settings.body.sizePlaceholders', SIZE_FIELDS],
   ['shopping.verdict', SHOPPING_VERDICTS],
+  ['shopping.giftVerdict', SHOPPING_VERDICTS],
+  ['shopping.relation', SHOPPING_RELATIONS],
   ['shopping.level', SHOPPING_LEVELS],
 ];
 

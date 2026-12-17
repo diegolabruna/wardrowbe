@@ -1,0 +1,47 @@
+{
+  "accept": {
+    "alreadyFriends": "Du und {name} seid schon befreundet.",
+    "button": "Annehmen",
+    "description": "Bei wardrowbe können Freunde füreinander Geschenke prüfen.",
+    "done": "Du und {name} seid jetzt befreundet",
+    "goToFriends": "Zu deinen Freunden",
+    "invalidTitle": "Freundschaftseinladung",
+    "ownLink": "Das ist dein eigener Einladungslink. Schick ihn einem Freund, damit er ihn annehmen kann.",
+    "title": "{name} lädt dich ein, Freunde zu werden",
+    "whatItMeans": "{name} kann dann vor dem Kauf prüfen, ob ein Kleidungsstück als Geschenk zu deinem Kleiderschrank passt, und du umgekehrt genauso. Keiner von euch sieht die Kleidung des anderen, nur eine Empfehlung."
+  },
+  "cancelLink": "Link löschen",
+  "copyLink": "Link kopieren",
+  "expires": "Einmal nutzbar, bis {date}",
+  "invite": {
+    "create": "Einladungslink erstellen",
+    "description": "Erstelle einen Link und teile ihn. Er funktioniert für eine Person und ist 7 Tage gültig.",
+    "title": "Freunde einladen"
+  },
+  "list": {
+    "description": "Im Einkaufs-Check kannst du Geschenke für sie prüfen.",
+    "empty": "Noch keine Freunde hier. Schick jemandem einen Einladungslink.",
+    "shopForThem": "Geschenk prüfen",
+    "title": "Deine Freunde"
+  },
+  "privacy": "Freunde können prüfen, ob ein Kleidungsstück zu deinem Kleiderschrank passt, bevor sie es dir schenken, und bekommen nur eine Empfehlung: Deine Kleidung sehen sie nie. Umgekehrt gilt für dich dasselbe.",
+  "remove": "{name} entfernen",
+  "removeConfirm": {
+    "description": "Ihr könnt dann keine Geschenke mehr mit dem Kleiderschrank des anderen prüfen. Mit einem neuen Link könnt ihr wieder Freunde werden.",
+    "title": "{name} aus deiner Freundesliste entfernen?"
+  },
+  "shareLink": "Link teilen",
+  "shareText": "Nimm diesen Link an, dann können wir Geschenke mit dem Kleiderschrank des anderen abgleichen, ohne ihn zu sehen.",
+  "shareTitle": "Lass uns auf wardrowbe Freunde werden",
+  "since": "Befreundet seit {date}",
+  "subtitle": "Menschen außerhalb deiner Familie, denen du Geschenke kaufst.",
+  "title": "Freunde",
+  "toasts": {
+    "cancelFailed": "Link konnte nicht gelöscht werden",
+    "copyFailed": "Link konnte nicht kopiert werden",
+    "linkCreated": "Einladungslink ist bereit: Kopiere oder teile ihn",
+    "linkFailed": "Link konnte nicht erstellt werden",
+    "removeFailed": "Konnte nicht aus der Freundesliste entfernt werden",
+    "removed": "{name} ist nicht mehr mit dir befreundet"
+  }
+}

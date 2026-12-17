@@ -10,6 +10,25 @@
   "detected": "Detectado: {description}",
   "emptyWardrobe": "Tu ropero está vacío, así que todavía no hay con qué comparar.",
   "failed": "El chequeo no funcionó. Probá de nuevo.",
+  "forMe": "Para mí",
+  "forWhom": "¿Para quién es?",
+  "gift": {
+    "checking": "Comparando con el ropero de {name}…",
+    "emptyWardrobe": "{name} todavía no cargó ropa, así que no hay con qué comparar.",
+    "familyHint": "Como es de tu familia, vas a ver lo que {name} ya tiene parecido.",
+    "for": "Regalo para {name}",
+    "friendHint": "Vas a saber si conviene comprarlo, sin ver la ropa de {name}.",
+    "friendPrivate": "La recomendación se basa en el ropero de {name}, pero su ropa no se muestra.",
+    "invite": "¿Le comprás a alguien? Invitá a tus amigos",
+    "matchesTitle": "Lo que {name} ya tiene",
+    "noMatches": "{name} no tiene nada parecido.",
+    "pairsTitle": "Combina con esto de {name}"
+  },
+  "giftVerdict": {
+    "buy": "Buen regalo",
+    "consider": "Pensalo bien",
+    "skip": "Mejor no"
+  },
   "goToWardrobe": "Agregá tu ropa",
   "hint": "La foto solo se usa para este chequeo y no se guarda.",
   "level": {
@@ -23,6 +42,10 @@
   "pairsTitle": "Combina bien con",
   "percent": "{value}%",
   "photoAlt": "Foto de la prenda en la tienda",
+  "relation": {
+    "family": "familia",
+    "friend": "amistad"
+  },
   "similarityLabel": "Similitud",
   "subtitle": "Sacale una foto a una prenda en la tienda para ver si ya tenés algo parecido.",
   "tagsOnly": "Comparado solo por etiquetas: esta vez la IA no pudo mirar las fotos, así que tomalo como una guía aproximada.",

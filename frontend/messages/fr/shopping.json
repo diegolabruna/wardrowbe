@@ -10,6 +10,25 @@
   "detected": "Détecté : {description}",
   "emptyWardrobe": "Ta garde-robe est vide, il n'y a encore rien à comparer.",
   "failed": "La vérification a échoué. Réessaie.",
+  "forMe": "Pour moi",
+  "forWhom": "C'est pour qui ?",
+  "gift": {
+    "checking": "Comparaison avec la garde-robe de {name}…",
+    "emptyWardrobe": "{name} n'a pas encore ajouté de vêtements, il n'y a donc rien à comparer.",
+    "familyHint": "En famille, tu vois ce que {name} a déjà de semblable.",
+    "for": "Cadeau pour {name}",
+    "friendHint": "Tu sauras s'il vaut la peine de l'acheter, sans voir les vêtements de {name}.",
+    "friendPrivate": "La recommandation se base sur la garde-robe de {name}, mais ses vêtements restent privés.",
+    "invite": "Tu achètes pour quelqu'un d'autre ? Invite tes amis",
+    "matchesTitle": "Ce que {name} a déjà",
+    "noMatches": "{name} n'a rien de semblable.",
+    "pairsTitle": "Va bien avec ces pièces de {name}"
+  },
+  "giftVerdict": {
+    "buy": "Bon cadeau",
+    "consider": "Réfléchis-y",
+    "skip": "Mieux vaut éviter"
+  },
   "goToWardrobe": "Ajouter tes vêtements",
   "hint": "La photo sert uniquement à cette vérification et n'est pas enregistrée.",
   "level": {
@@ -23,6 +42,10 @@
   "pairsTitle": "Va bien avec",
   "percent": "{value} %",
   "photoAlt": "Photo du vêtement en boutique",
+  "relation": {
+    "family": "famille",
+    "friend": "amitié"
+  },
   "similarityLabel": "Similarité",
   "subtitle": "Prends en photo un vêtement en boutique pour voir si tu as déjà quelque chose de semblable.",
   "tagsOnly": "Comparé uniquement par les tags : l'IA n'a pas pu regarder les photos cette fois, prends-le comme une indication.",

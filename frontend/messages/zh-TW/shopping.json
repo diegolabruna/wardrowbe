@@ -10,6 +10,25 @@
   "detected": "辨識結果：{description}",
   "emptyWardrobe": "衣櫥是空的，暫時沒有可比較的衣物。",
   "failed": "檢查失敗，請再試一次。",
+  "forMe": "我自己",
+  "forWhom": "要買給誰？",
+  "gift": {
+    "checking": "正在與 {name} 的衣櫥比對…",
+    "emptyWardrobe": "{name} 還沒有加入衣物，暫時沒有可比較的。",
+    "familyHint": "因為是家人，你可以看到 {name} 已經有的類似衣物。",
+    "for": "送給 {name} 的禮物",
+    "friendHint": "不必看到 {name} 的衣物，就能知道該不該買。",
+    "friendPrivate": "建議是根據 {name} 的衣櫥，但對方的衣物不會公開。",
+    "invite": "買給別人？邀請你的好友",
+    "matchesTitle": "{name} 已經擁有的",
+    "noMatches": "{name} 沒有類似的衣物。",
+    "pairsTitle": "適合搭配 {name} 的這些衣物"
+  },
+  "giftVerdict": {
+    "buy": "適合送",
+    "consider": "再想想",
+    "skip": "最好別買"
+  },
   "goToWardrobe": "加入衣物",
   "hint": "照片只用於這次檢查，不會儲存。",
   "level": {
@@ -23,6 +42,10 @@
   "pairsTitle": "適合搭配",
   "percent": "{value}%",
   "photoAlt": "店裡衣物的照片",
+  "relation": {
+    "family": "家人",
+    "friend": "好友"
+  },
   "similarityLabel": "相似度",
   "subtitle": "在店裡拍下衣物，看看你是否已經有類似的。",
   "tagsOnly": "僅依標籤比較：這次 AI 沒能查看照片，結果僅供參考。",

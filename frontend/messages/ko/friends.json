@@ -1,0 +1,47 @@
+{
+  "accept": {
+    "alreadyFriends": "{name}님과 이미 친구예요.",
+    "button": "수락",
+    "description": "wardrowbe에서는 친구끼리 서로를 위한 선물을 확인할 수 있어요.",
+    "done": "이제 {name}님과 친구가 되었어요",
+    "goToFriends": "친구 목록으로 가기",
+    "invalidTitle": "친구 초대",
+    "ownLink": "내 초대 링크예요. 친구에게 보내서 수락하도록 해 주세요.",
+    "title": "{name}님이 친구 초대를 보냈어요",
+    "whatItMeans": "{name}님은 선물을 사기 전에 그 옷이 내 옷장과 어울리는지 확인할 수 있고, 나도 {name}님의 옷장으로 똑같이 할 수 있어요. 서로의 옷은 볼 수 없고 추천만 받아요."
+  },
+  "cancelLink": "링크 삭제",
+  "copyLink": "링크 복사",
+  "expires": "{date}까지 한 번만 사용 가능",
+  "invite": {
+    "create": "초대 링크 만들기",
+    "description": "링크를 만들어 친구에게 보내세요. 한 사람만 사용할 수 있고 7일 동안 유효해요.",
+    "title": "친구 초대하기"
+  },
+  "list": {
+    "description": "쇼핑 체크에서 친구를 위한 선물을 확인할 수 있어요.",
+    "empty": "아직 친구가 없어요. 초대 링크를 보내 보세요.",
+    "shopForThem": "선물 확인하기",
+    "title": "내 친구"
+  },
+  "privacy": "친구는 선물을 사기 전에 그 옷이 내 옷장과 어울리는지 확인할 수 있지만, 추천만 받고 내 옷은 절대 볼 수 없어요. 나도 친구의 옷장으로 똑같이 할 수 있어요.",
+  "remove": "{name}님 삭제",
+  "removeConfirm": {
+    "description": "서로의 옷장으로 선물을 확인할 수 없게 돼요. 새 링크로 다시 친구가 될 수 있어요.",
+    "title": "{name}님을 친구에서 삭제할까요?"
+  },
+  "shareLink": "링크 공유",
+  "shareText": "이 링크를 수락하면 서로의 옷장을 보지 않고도 상대방에게 맞는 선물을 확인할 수 있어요.",
+  "shareTitle": "wardrowbe에서 친구 맺어요",
+  "since": "{date}부터 친구",
+  "subtitle": "가족 외에 선물을 사 주는 사람들이에요.",
+  "title": "친구",
+  "toasts": {
+    "cancelFailed": "링크를 삭제하지 못했어요",
+    "copyFailed": "링크를 복사하지 못했어요",
+    "linkCreated": "초대 링크가 준비됐어요. 복사하거나 공유하세요",
+    "linkFailed": "링크를 만들지 못했어요",
+    "removeFailed": "친구를 삭제하지 못했어요",
+    "removed": "{name}님과 더 이상 친구가 아니에요"
+  }
+}
